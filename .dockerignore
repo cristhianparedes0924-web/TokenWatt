@@ -1,0 +1,4 @@
+.venv
+tokenwatt.db
+**/__pycache__
+docs/ui

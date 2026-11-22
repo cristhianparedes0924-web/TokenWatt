@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenWatt — BUS216F Final Presentation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #ccfbf1;
+      --teal-tint: #f0fdfa;
+      --navy: #1e293b;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Viewport stage for interactive screen presentation */
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%);
+    }
+
+    .deck {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg);
+      color: var(--ink);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 54px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal) 0%, #0ea5e9 60%, #1e293b 100%);
+    }
+
+    /* Title slide special theme */
+    .slide--hero {
+      background: linear-gradient(135deg, #0f172a 0%, #132a3e 55%, #0f4c5c 100%);
+      color: #f8fafc;
+      padding: 54px 64px 36px;
+    }
+
+    .slide--hero::before {
+      background: linear-gradient(90deg, #2dd4bf 0%, #38bdf8 100%);
+      height: 7px;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      border-bottom: 1.5px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 5px;
+    }
+
+    .slide--hero .kicker {
+      color: #5eead4;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 58px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .header-tag {
+      background: var(--teal-tint);
+      border: 1px solid #99f6e4;
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 6px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--subtle);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+      margin-top: 14px;
+    }
+
+    .slide--hero .slide-footer {
+      color: #94a3b8;
+      border-top-color: rgba(148, 163, 184, 0.25);
+    }
+
+    /* Typography & helpers */
+    .lead {
+      font-size: 21px;
+      line-height: 1.4;
+      color: #cbd5e1;
+      max-width: 900px;
+      margin-top: 14px;
+      font-weight: 400;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill--teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .pill--amber { background: var(--amber-soft); color: var(--amber); }
+    .pill--rose { background: var(--rose-soft); color: var(--rose); }
+    .pill--blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide-right {
+      display: grid;
+      grid-template-columns: 1.02fr 1.13fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide-left {
+      display: grid;
+      grid-template-columns: 1.06fr 1.04fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card--accent {
+      border-top: 4px solid var(--teal);
+    }
+
+    .card--amber {
+      border-top: 4px solid #d97706;
+    }
+
+    .card--navy {
+      border-top: 4px solid var(--navy);
+    }
+
+    .card--soft {
+      background: var(--surface-alt);
+      border-color: var(--border-soft);
+    }
+
+    .card--callout {
+      background: var(--teal-tint);
+      border: 1.5px solid #5eead4;
+      border-left: 5px solid var(--teal);
+      border-radius: 10px;
+      padding: 13px 18px;
+    }
+
+    .card--placeholder {
+      background: #fffbeb;
+      border: 1.5px dashed #d97706;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .hero-stat .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #5eead4;
+      line-height: 1.1;
+    }
+
+    .hero-stat .lbl {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 5px;
+      line-height: 1.3;
+    }
+
+    .hero-team-box {
+      margin-top: 26px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1.5px dashed #5eead4;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .metric-big {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.1;
+      margin: 4px 0 6px;
+    }
+
+    p, li {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    ul.clean li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    ul.clean li::before {
+      content: "▪";
+      color: var(--teal);
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 14px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-highlight td {
+      background: #f0fdfa;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    tr.row-sub td {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    table.table-compact th,
+    table.table-compact td {
+      padding: 5.5px 8px;
+      font-size: 11.4px;
+    }
+
+    table.table-compact .num-col {
+      font-size: 11.2px;
+    }
+
+    /* Screenshots */
+    .shot-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+      min-height: 0;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 392px;
+      object-fit: contain;
+      object-position: top center;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      display: block;
+    }
+
+    .shot-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Architecture pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+
+    .pipe-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 15px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pipe-step--dark {
+      border-top-color: #1e293b;
+    }
+
+    .pipe-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .code-strip {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    .code-strip .prompt { color: #5eead4; }
+
+    /* Interactive HUD (hidden when printing) */
+    .hud {
+      position: fixed;
+      bottom: 14px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      user-select: none;
+    }
+
+    .hud button {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hud button:hover {
+      background: rgba(94, 234, 212, 0.3);
+    }
+
+    /* Print & PDF Export CSS */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 1280px;
+        height: auto;
+        background: #ffffff !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .viewport {
+        display: block !important;
+        width: 1280px !important;
+        height: auto !important;
+        background: #ffffff !important;
+      }
+
+      .deck {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        display: flex !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .hud {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="deck" id="deck">
+
+      <!-- SLIDE 1: TITLE & PROBLEM HOOK -->
+      <section class="slide slide--hero active" data-slide="1">
+        <div>
+          <div class="kicker">BUS216F · Brandeis International Business School · Final Project</div>
+          <h1>TokenWatt</h1>
+          <p class="lead">
+            <strong>AI Token FinOps, GPU Break-Even Sizing &amp; Scope 2 Carbon Planner</strong><br />
+            Replacing guesswork in LLM infrastructure decisions with real marketplace pricing, compute physics, and hallucination-proof local AI parsing.
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num">118 + 124</div>
+              <div class="lbl">Live OpenRouter API models &amp; Vast.ai spot GPU offers synced to SQLite</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">53.4M / day</div>
+              <div class="lbl">Analytical 1-node break-even for Llama 3.1 70B on 4x A100 SXM4 ($1.60/hr)</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">86.1% / 83.5%</div>
+              <div class="lbl">NLP extraction accuracy across 79 cases (6 benchmarks) with 2.5% fallback</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">226 Tests</div>
+              <div class="lbl">Deterministic pytest suite + Playwright UI &amp; 3 independent code reviews</div>
+            </div>
+          </div>
+
+          <div class="hero-team-box">
+            <strong>Team Members:</strong> <span class="mono">[Team Members: Name 1 (email), Name 2 (email), Name 3 (email) — see inputs/README-NEEDED.md]</span><br />
+            <strong>Deliverable Scope:</strong> Python CLI (<span class="mono">tokenwatt</span>) · Interactive Streamlit Dashboard · Local Qwen2.5-3B Assistant · Full BUS216F AI Attribution &amp; Transcript Appendix
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>TokenWatt · Offline-Reproducible FinOps &amp; Sustainability Tool</span>
+          <span>Slide 1 / 7 · Press → or Space</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 2: THE FINOPS & SUSTAINABILITY DILEMMA -->
+      <section class="slide" data-slide="2">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">01 · Business &amp; Policy Problem</div>
+            <h2>Why "Back-of-the-Envelope" AI Infrastructure Estimates Fail</h2>
+          </div>
+          <div class="header-tag">FinOps + ESG Dilemma</div>
+        </header>
+
+        <div class="slide-body" style="gap: 18px;">
+          <div class="grid-3">
+            <article class="card card--accent">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>1. Step-Function VRAM &amp; Node Cliffs</h3>
+                <span class="pill pill--rose">Hard Ceiling</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                Cloud APIs bill smoothly per 1M tokens. Self-hosted GPUs rent per <strong>whole node</strong> (24h commitment) and fail immediately if weights + KV-cache (<span class="mono">1.20x</span> headroom) exceed node VRAM.
+              </p>
+              <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Example:</strong> Llama 3.1 70B INT8 requires <strong>84.00 GB</strong> VRAM. A 48.00 GB 1x RTX 4090 spot offer is flagged <span class="mono">infeasible (-36.00 GB)</span> instead of misquoting savings.
+                </p>
+              </div>
+            </article>
+
+            <article class="card card--amber">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>2. Asymmetric Prefill vs. Decode Physics</h3>
+                <span class="pill pill--amber">w_in = 0.10</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                Prompt processing is compute-bound (~10x faster than memory-bandwidth-bound token generation). Treating input and output tokens equally over-provisions GPUs on RAG workloads.
+              </p>
+              <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Workload Load:</strong> <span class="mono">20M in + 5M out</span> equals <strong>7,000,000</strong> decode-equivalent tokens/day (<span class="mono">0.10×20M + 5M</span>), not 25M.
+                </p>
+              </div>
+            </article>
+
+            <article class="card card--navy">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>3. Unmeasured Scope 2 Energy &amp; Carbon</h3>
+                <span class="pill pill--blue">EPA eGRID2022</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                API bills hide kilowatt-hours and datacenter cooling (<span class="mono">PUE = 1.25</span>). Self-hosted clusters lock in continuous TDP draw and regional carbon intensity even at 50% utilization.
+              </p>
+              <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Grid Swing:</strong> TokenWatt links GPU TDP × hours × PUE across <strong>7 EPA eGRID regions</strong> (<span class="mono">US-AVG 0.348 kg CO2e/kWh</span>) to surface carbon trade-offs.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="card--callout">
+            <h3 style="color:var(--teal-dark); margin-bottom:3px;">Core Decision Question for AI Product Teams</h3>
+            <p style="color:var(--ink); font-size:14.5px;">
+              For a given model, precision, prompt/output ratio, and spot marketplace quote: <strong>at what exact daily token volume does self-hosting cross below API spend — and what is the resulting Scope 2 kWh and CO₂e footprint?</strong>
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Sources: MLPerf Inference v4.0, NVIDIA Technical Blog, arXiv:2410.04466, EPA eGRID2022</span>
+          <span>Slide 2 / 7</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 3: ARCHITECTURE & DATA PIPELINE -->
+      <section class="slide" data-slide="3">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">02 · System Architecture</div>
+            <h2>TokenWatt: MVC Architecture Backed by Live &amp; Reproducible Data</h2>
+          </div>
+          <div class="header-tag">Zero Unmarked Guessing</div>
+        </header>
+
+        <div class="slide-body" style="gap: 16px;">
+          <div class="pipeline">
+            <div class="pipe-step">
+              <div class="pipe-num">Stage 1 · Ingestion</div>
+              <h3>Real Marketplace + Reference Catalog</h3>
+              <ul class="clean">
+                <li><strong>118</strong> OpenRouter models (real $/1M in/out, context)</li>
+                <li><strong>124</strong> Vast.ai GPU offers (spot $/hr, VRAM, GPUs/node)</li>
+                <li><strong>21</strong> GPU TDP/VRAM specs, <strong>12</strong> benchmarks, <strong>7</strong> grid regions</li>
+              </ul>
+              <span class="pill pill--teal" style="align-self:flex-start; margin-top:auto;">storage.py → tokenwatt.db</span>
+            </div>
+
+            <div class="pipe-step">
+              <div class="pipe-num">Stage 2 · Deterministic Math</div>
+              <h3>Pure Python FinOps &amp; Physics Engine</h3>
+              <ul class="clean">
+                <li><span class="mono">sizing.py</span>: VRAM (<span class="mono">1.2x</span>), eq-tokens, feasible node count</li>
+                <li><span class="mono">cost.py</span>: API vs. GPU rental + exact 1-node break-even</li>
+                <li><span class="mono">carbon.py</span>: <span class="mono">TDP × PUE × eGRID</span> Scope 2 CO₂e</li>
+              </ul>
+              <span class="pill pill--teal" style="align-self:flex-start; margin-top:auto;">engine/ · 100% tested</span>
+            </div>
+
+            <div class="pipe-step pipe-step--dark">
+              <div class="pipe-num">Stage 3 · Anti-Hallucination AI</div>
+              <h3>Structured Extraction, Never Math</h3>
+              <ul class="clean">
+                <li><strong>Rules</strong> (<span class="mono">0.004s</span>) or <strong>Local Qwen2.5-3B</strong> (<span class="mono">3.2–3.4s</span>)</li>
+                <li>Outputs structured JSON (<span class="mono">ExtractedWorkload</span>) only</li>
+                <li><span class="mono">normalize.py</span> resolves aliases, defaults &amp; fallback</li>
+              </ul>
+              <span class="pill pill--blue" style="align-self:flex-start; margin-top:auto;">ai/ + SQLite ai_log</span>
+            </div>
+
+            <div class="pipe-step pipe-step--dark">
+              <div class="pipe-num">Stage 4 · Presentation</div>
+              <h3>CLI + Interactive Streamlit App</h3>
+              <ul class="clean">
+                <li><strong>CLI</strong>: <span class="mono">sync, models, compare, breakeven, assist, eval-ai</span></li>
+                <li><strong>UI</strong>: 2 tabs (<span class="mono">Dashboard</span> &amp; <span class="mono">Sizing assistant (AI)</span>)</li>
+                <li>Transparent <span class="mono">[PROXY]</span> &amp; <span class="mono">verified / proxy / user assumption</span> tags</li>
+              </ul>
+              <span class="pill pill--amber" style="align-self:flex-start; margin-top:auto;">cli.py + app/</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card--soft" style="padding:13px 16px;">
+              <h3>Why Honest Provenance Matters</h3>
+              <p>
+                Real spot instances differ in driver stacks and batch sizes. When a specific <span class="mono">(model, GPU, precision)</span> pair lacks an exact benchmark row, TokenWatt scales across GPU counts or substitutes a documented proxy and flags <span class="mono">[PROXY]</span> / <span class="mono">🟡 proxy</span> rather than fabricating throughput.
+              </p>
+            </div>
+            <div class="code-strip">
+              <div><span class="prompt">$</span> tokenwatt sync --offline</div>
+              <div>Synced offline data into tokenwatt.db:</div>
+              <div>&nbsp;&nbsp;gpu_specs: 21 | benchmarks: 12 | grids: 7 | models: 118 | offers: 124</div>
+              <div style="color:#94a3b8; margin-top:2px;"># Verified offline reproducibility · Dockerfile &amp; Makefile ready</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Offline snapshot: 2026-11-10 OpenRouter &amp; Vast.ai catalogs · Live refresh via tokenwatt sync</span>
+          <span>Slide 3 / 7</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 4: LIVE FINANCIAL, SIZING & CARBON ECONOMICS -->
+      <section class="slide" data-slide="4">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">03 · Quantitative FinOps Walkthrough</div>
+            <h2>Llama 3.1 70B Economics: API vs. Spot A100 SXM4 &amp; H100 NVL</h2>
+          </div>
+          <div class="header-tag">Real Offline CLI + UI</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2-wide-right">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="grid-2" style="gap:10px;">
+                <div class="card card--accent" style="padding:11px 14px;">
+                  <div style="font-size:11px; font-weight:700; color:var(--subtle); text-transform:uppercase;">1-Node Break-Even (4x A100)</div>
+                  <div class="metric-big" style="font-size:24px;">53,432,099</div>
+                  <p style="font-size:12px;">tokens/day at 80% prompt ratio (<span class="mono">14.96M ≤ 25.06M</span> eq-tok cap)</p>
+                </div>
+                <div class="card card--navy" style="padding:11px 14px;">
+                  <div style="font-size:11px; font-weight:700; color:var(--subtle); text-transform:uppercase;">High-Vol Crossover (200M/day)</div>
+                  <div class="metric-big" style="font-size:24px; color:var(--blue);">$857.60/mo</div>
+                  <p style="font-size:12px;">saved on 3× 4x A100 nodes vs. $4,320/mo API spend</p>
+                </div>
+              </div>
+
+              <table class="table-compact">
+                <thead>
+                  <tr>
+                    <th>Scenario (70B, 80% in / 20% out)</th>
+                    <th class="num-col">Nodes</th>
+                    <th class="num-col">API/day</th>
+                    <th class="num-col">Self/day</th>
+                    <th class="num-col">Energy · CO₂e</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>25M/day</strong> · 4x A100 SXM4 <span class="pill pill--amber">API Wins</span></td>
+                    <td class="num-col">1 (4)</td>
+                    <td class="num-col">$18.00</td>
+                    <td class="num-col">$38.47</td>
+                    <td class="num-col">31.20 kWh · 10.86 kg</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>200M/day</strong> · 4x A100 SXM4 <span class="pill pill--teal">Self Wins</span></td>
+                    <td class="num-col">3 (12)</td>
+                    <td class="num-col">$144.00</td>
+                    <td class="num-col">$115.41</td>
+                    <td class="num-col">93.60 kWh · 32.57 kg</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>200M/day</strong> · 2x H100 NVL FP16 <span class="pill pill--teal">ESG Best</span></td>
+                    <td class="num-col">1 (2)</td>
+                    <td class="num-col">$144.00</td>
+                    <td class="num-col">$121.65</td>
+                    <td class="num-col">13.65 kWh · 4.75 kg</td>
+                  </tr>
+                  <tr>
+                    <td><strong>25M/day</strong> · 1x RTX 4090 (48 GB)</td>
+                    <td class="num-col">0</td>
+                    <td class="num-col">$18.00</td>
+                    <td class="num-col">Infeasible</td>
+                    <td class="num-col">Needs 84.00 GB</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="card card--soft" style="padding:11px 14px;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Actionable Insight:</strong> At 200M tokens/day, switching from <strong>3 nodes (12× A100 SXM4, $1.60/hr, 580 tok/s)</strong> to <strong>1 node (2× H100 NVL FP16, $5.07/hr, 5,539.5 tok/s [PROXY])</strong> stays cheaper than API ($121.65 vs. $144.00/day) while cutting electricity &amp; Scope 2 CO₂e by <strong>85.4%</strong> (<span class="mono">93.60 → 13.65 kWh/day</span>).
+                </p>
+              </div>
+            </div>
+
+            <figure class="shot-frame">
+              <img src="ui/dashboard-1440.png" alt="TokenWatt Streamlit Dashboard" />
+              <figcaption class="shot-caption">
+                <span><strong>Live Streamlit UI (1440px):</strong> Interactive cost crossover, VRAM headroom &amp; eGRID carbon panel</span>
+                <span class="pill pill--teal">Verified Screenshot</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Model: meta-llama/llama-3.1-70b-instruct ($0.72/1M in/out) · INT8 req VRAM: 84.00 GB · PUE: 1.25 · US-AVG: 0.348 kg CO2e/kWh</span>
+          <span>Slide 4 / 7</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 5: ANTI-HALLUCINATION GENAI & 79-CASE BENCHMARK -->
+      <section class="slide" data-slide="5">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">04 · Anti-Hallucination GenAI Design</div>
+            <h2>"LLM Extracts Structured Quantities; Python Computes All Math"</h2>
+          </div>
+          <div class="header-tag">79-Case Benchmark Suite</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2-wide-left" style="grid-template-columns: 1.12fr 0.98fr; gap: 18px;">
+            <div style="display:flex; flex-direction:column; gap:9px;">
+              <div class="card--callout" style="padding:9px 13px;">
+                <p style="font-size:12.3px; line-height:1.38; color:var(--ink);">
+                  <strong>Safety Guardrail:</strong> Neither rules nor local <strong>Qwen2.5-3B-Instruct</strong> outputs dollar costs, kWh, or break-even numbers. The LLM emits typed JSON (<span class="mono">WORKLOAD_JSON_SCHEMA</span> / <span class="mono">ExtractedWorkload</span>), validated by <span class="mono">normalize.py</span>, then fed into deterministic <span class="mono">compare()</span> with <span class="mono">ai_log</span> provenance.
+                </p>
+              </div>
+
+              <table class="table-compact">
+                <thead>
+                  <tr>
+                    <th>Benchmark Suite (Phase C)</th>
+                    <th class="num-col">Cases</th>
+                    <th class="num-col">Rules</th>
+                    <th class="num-col">Local LLM</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="mono">workloads.json</span></td>
+                    <td class="num-col">20</td>
+                    <td class="num-col">19/20 (95.0%)</td>
+                    <td class="num-col">19/20 (95.0%)</td>
+                    <td>Tuned dev</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono">heldout.json</span></td>
+                    <td class="num-col">15</td>
+                    <td class="num-col">15/15 (100.0%)</td>
+                    <td class="num-col">11/15 (73.3%)</td>
+                    <td>Held-out</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono">review2-cases.json</span></td>
+                    <td class="num-col">10</td>
+                    <td class="num-col">5/10 (50.0%)</td>
+                    <td class="num-col">8/10 (80.0%)</td>
+                    <td>Adversarial prose</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono">review3-cases.json</span></td>
+                    <td class="num-col">10</td>
+                    <td class="num-col">7/10 (70.0%)</td>
+                    <td class="num-col">6/10 (60.0%)</td>
+                    <td>Review-3 edge</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono">blind4-cases.json</span></td>
+                    <td class="num-col">12</td>
+                    <td class="num-col">12/12 (100.0%)</td>
+                    <td class="num-col">11/12 (91.7%)</td>
+                    <td>Held-out / Blind</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono">blind5-cases.json</span></td>
+                    <td class="num-col">12</td>
+                    <td class="num-col">10/12 (83.3%)</td>
+                    <td class="num-col">11/12 (91.7%)</td>
+                    <td>Fresh blind</td>
+                  </tr>
+                  <tr class="row-sub">
+                    <td>Held-Out Subtotal (5 unseen)</td>
+                    <td class="num-col">59</td>
+                    <td class="num-col">49/59 (83.1%)</td>
+                    <td class="num-col">47/59 (79.7%)</td>
+                    <td>Zero leakage</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Combined Total (6 Suites)</td>
+                    <td class="num-col">79</td>
+                    <td class="num-col">68/79 (86.1%)</td>
+                    <td class="num-col">66/79 (83.5%)</td>
+                    <td>0.004s vs 3.2–3.4s</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="card card--soft" style="padding:9px 13px;">
+                <p style="font-size:12.2px; line-height:1.38; color:var(--ink);">
+                  <strong>Complementary Strengths &amp; Resilience:</strong> Rules runs in <strong>0.004s</strong> with zero external server; Local LLM beats rules on noisy natural language (<strong>80.0%</strong> on <span class="mono">review2</span>, <strong>91.7%</strong> on <span class="mono">blind5</span>), with only a <strong>2.5% (2/79)</strong> schema fallback rate.
+                </p>
+              </div>
+            </div>
+
+            <figure class="shot-frame">
+              <img src="ui/assistant-llm-1440.png" alt="TokenWatt Local LLM Assistant tab showing extracted quantities and audit computation" />
+              <figcaption class="shot-caption">
+                <span><strong>Live Local LLM Assistant (1440px):</strong> Qwen2.5-3B extracted 12.96M/2.592M in 4.43s → Python Audit</span>
+                <span class="pill pill--blue">Playwright Verified</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Honest tuning disclosure: only workloads.json (20 cases) was used for prompt/rule iteration; 59 cases stayed held out/blind</span>
+          <span>Slide 5 / 7</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 6: ENGINEERING QUALITY, VERIFICATION & MILESTONE 1 -->
+      <section class="slide" data-slide="6">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">05 · Engineering Rigor &amp; Course Compliance</div>
+            <h2>226 Passing Tests, 3 Independent Code Reviews &amp; Milestone 1 Follow-Up</h2>
+          </div>
+          <div class="header-tag">Audit-Ready Delivery</div>
+        </header>
+
+        <div class="slide-body" style="gap: 16px;">
+          <div class="grid-3">
+            <article class="card card--accent">
+              <h3>226 Automated Pytest Tests</h3>
+              <div class="metric-big">226 / 226</div>
+              <p style="margin-bottom:8px;">Verified passing in <span class="mono">6.14s</span> (<span class="mono">pytest 9.2.0</span>, 0 failures, 0 xfails) across 16 test files:</p>
+              <ul class="clean">
+                <li><strong>76</strong> core math tests (49 sizing, 14 carbon, 13 cost)</li>
+                <li><strong>55</strong> AI parser/normalizer/local-LLM contract tests</li>
+                <li><strong>46</strong> review regression guards + <strong>10</strong> Streamlit <span class="mono">AppTest</span></li>
+                <li><strong>39</strong> CLI, fetcher, benchmark, and offer tests</li>
+              </ul>
+            </article>
+
+            <article class="card card--navy">
+              <h3>3 Independent Code Reviews</h3>
+              <div class="metric-big" style="color:var(--navy);">REVIEW 1–3</div>
+              <p style="margin-bottom:8px;">External adversarial reviews (<span class="mono">codex123</span>) audited every module &amp; fixed critical edge cases:</p>
+              <ul class="clean">
+                <li>Hard VRAM feasibility guard (<span class="mono">0</span> division-by-zero risks)</li>
+                <li>Unified CLI/UI <span class="mono">pick_offer</span> via <span class="mono">find_feasible_offers</span></li>
+                <li><span class="mono">utilization_assumed</span> &amp; partial-extraction warnings</li>
+                <li>Strict SQLite <span class="mono">ai_log</span> fallback &amp; latency telemetry</li>
+              </ul>
+            </article>
+
+            <article class="card card--amber">
+              <h3>BUS216F AI Transparency</h3>
+              <div class="metric-big" style="color:var(--amber);">100% Logged</div>
+              <p style="margin-bottom:8px;">Full academic integrity compliance per <span class="mono">Lec01</span> policy:</p>
+              <ul class="clean">
+                <li><strong>17</strong> structured task briefs (<span class="mono">docs/briefs/*.md</span>)</li>
+                <li><strong>6</strong> agent attribution logs + Build 10 Wave 1–2 ledger</li>
+                <li>Automated <span class="mono">export_ai_transcript.py</span> compiler</li>
+                <li>Student-explainable <span class="mono">docs/WALKTHROUGH.md</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="card--placeholder">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <h3 style="color:#92400e; margin-bottom:0;">Milestone 1 Feedback Addressed (Update from Professor/TA Notes)</h3>
+              <span class="pill pill--amber">Action Required Before Submission</span>
+            </div>
+            <p style="color:#78350f; font-size:13.5px; margin-bottom:6px;">
+              <span class="mono">[Milestone 1 Feedback Addressed: Replace these bullets with your Milestone 1 feedback items from Canvas/Moodle — see inputs/README-NEEDED.md]</span>
+            </p>
+            <ul class="clean">
+              <li style="color:#78350f;"><strong>[Feedback Point 1]:</strong> &lt;e.g., Added held-out + blind evaluation suites (59 unseen cases) &amp; explicit utilization warning&gt;</li>
+              <li style="color:#78350f;"><strong>[Feedback Point 2]:</strong> &lt;e.g., Added multi-node Fleet Sizing comparison, eGRID carbon breakdown &amp; offline Docker packaging&gt;</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Deliverables verified in /home/cristhian/Documents/bus216f-team-project · docs/TEST-REPORT.md &amp; docs/AI-ATTRIBUTION.md</span>
+          <span>Slide 6 / 7</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 7: LIVE DEMO WALKTHROUGH & TAKEAWAYS -->
+      <section class="slide" data-slide="7">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">06 · Live Demo &amp; Strategic Takeaways</div>
+            <h2>5-Minute Live App Demo Sequence &amp; Executive Conclusions</h2>
+          </div>
+          <div class="header-tag">90-Second Demo Cue</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <article class="card card--navy" style="gap:10px;">
+              <h3>Live Demo Cue Sheet (3:00–4:30 in Presentation)</h3>
+              <p style="font-size:13px;">Zero external API keys needed — runs 100% locally offline (or with <span class="mono">scripts/run_local_llm.sh</span>):</p>
+              <div class="code-strip" style="font-size:11.8px; line-height:1.58;">
+                <div><span class="prompt">1.</span> .venv/bin/tokenwatt sync --offline</div>
+                <div><span class="prompt">2.</span> .venv/bin/tokenwatt compare --model meta-llama/llama-3.1-70b-instruct \</div>
+                <div>&nbsp;&nbsp;&nbsp;--tokens-in 20M --tokens-out 5M --gpu "A100 SXM4" --tps 580</div>
+                <div style="color:#fda4af;">&nbsp;&nbsp;&nbsp;# → API $18.00/day beats Self-Host $38.47/day</div>
+                <div><span class="prompt">3.</span> .venv/bin/tokenwatt breakeven --model meta-llama/llama-3.1-70b-instruct \</div>
+                <div>&nbsp;&nbsp;&nbsp;--gpu "A100 SXM4" --gpus 4 --prompt-ratio 0.80 --tps 580</div>
+                <div style="color:#5eead4;">&nbsp;&nbsp;&nbsp;# → Break-even = 53,432,099 tokens/day (Save $857.60/mo @ 200M)</div>
+                <div><span class="prompt">4.</span> .venv/bin/tokenwatt assist "We process 20M prompt tokens and 5M completion tokens daily on Llama 3.1 70B at 50% utilization." --provider rules</div>
+                <div><span class="prompt">5.</span> Switch to live Streamlit UI (Dashboard + Sizing assistant (AI))</div>
+              </div>
+              <p style="font-size:12px; color:var(--subtle); margin-top:auto;">
+                Backup safety: pre-verified outputs &amp; Playwright screenshots ready in <span class="mono">docs/DEMO.md</span> &amp; <span class="mono">docs/ui/</span>.
+              </p>
+            </article>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <article class="card card--accent">
+                <h3>Takeaway 1 · Know Your Crossover Before Buying GPUs</h3>
+                <p>Below <strong>53.4M tokens/day</strong> (Llama 3.1 70B @ 80% prompt), metered APIs beat dedicated 4x A100 rentals by <strong>&gt;2×</strong>. Above that cliff, self-hosting turns unit economics positive (<strong>$857.60/mo</strong> saved at 200M/day).</p>
+              </article>
+
+              <article class="card card--accent">
+                <h3>Takeaway 2 · Hardware Choice Drives Decarbonization</h3>
+                <p>Moving 200M tokens/day from 12× A100 SXM4 to 2× H100 NVL FP16 preserves savings vs. API while cutting energy &amp; Scope 2 carbon by <strong>85.4%</strong> (<strong>93.60 → 13.65 kWh/day</strong>).</p>
+              </article>
+
+              <article class="card card--accent">
+                <h3>Takeaway 3 · Constrained GenAI + Deterministic Python Wins</h3>
+                <p>Separating <strong>NLP extraction</strong> (86.1% rules / 83.5% Qwen2.5-3B, 2.5% fallback) from <strong>deterministic pricing &amp; physics</strong> eliminates arithmetic hallucination while handling messy business prompts.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Thank you · Full code, tests, eval benchmarks &amp; AI transcripts ready for Q&amp;A</span>
+          <span>Slide 7 / 7</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="hud" aria-label="Slide controls">
+    <button type="button" id="prevBtn" title="Previous slide (ArrowLeft)">← Prev</button>
+    <span id="counter">1 / 7</span>
+    <button type="button" id="nextBtn" title="Next slide (ArrowRight)">Next →</button>
+  </nav>
+
+  <script>
+    (function () {
+      const deck = document.getElementById("deck");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      let current = 0;
+
+      function fitDeck() {
+        if (window.matchMedia && window.matchMedia("print").matches) {
+          deck.style.transform = "none";
+          return;
+        }
+        const pad = 24;
+        const scaleX = (window.innerWidth - pad) / 1280;
+        const scaleY = (window.innerHeight - pad) / 720;
+        const scale = Math.min(scaleX, scaleY, 1.35);
+        deck.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      function show(idx, updateHash = true) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((el, i) => el.classList.toggle("active", i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        if (updateHash) {
+          history.replaceState(null, "", `#slide-${current + 1}`);
+        }
+      }
+
+      function fromHash() {
+        const match = window.location.hash.match(/^#slide-(\d+)$/);
+        if (match) {
+          const parsed = parseInt(match[1], 10) - 1;
+          if (!Number.isNaN(parsed)) {
+            show(parsed, false);
+          }
+        }
+      }
+
+      prevBtn.addEventListener("click", () => show(current - 1));
+      nextBtn.addEventListener("click", () => show(current + 1));
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+          event.preventDefault();
+          show(current + 1);
+        } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault();
+          show(current - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          show(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          show(slides.length - 1);
+        }
+      });
+
+      window.addEventListener("resize", fitDeck);
+      window.addEventListener("beforeprint", () => {
+        deck.style.transform = "none";
+      });
+      window.addEventListener("afterprint", fitDeck);
+
+      fromHash();
+      fitDeck();
+    })();
+  </script>
+</body>
+</html>

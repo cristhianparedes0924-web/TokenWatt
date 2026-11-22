@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenwatt"
+version = "0.1.0"
+description = "Capacity planning, FinOps, and sustainability analysis for open-weight LLMs"
+authors = [{ name = "BUS216F Team" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31.0",
+    "pandas>=2.2.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+app = [
+    "streamlit>=1.35.0",
+    "plotly>=5.20.0",
+]
+ai = [
+    "google-genai>=0.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+tokenwatt = "tokenwatt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["scratch", ".venv"]

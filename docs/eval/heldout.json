@@ -1,0 +1,212 @@
+[
+  {
+    "id": "heldout-01",
+    "description": "Around 1,200 incoming customer calls per hour over an 8-hour shift, each call transcript averaging 2,500 prompt tokens with an output memo of 250 completion tokens on llama-3.1-8b. We run during business hours with 40% daytime capacity and 2.0s target latency.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 24000000,
+      "tokens_out_per_day": 2400000,
+      "target_latency_s": 2.0,
+      "utilization": 0.40,
+      "precision": "fp16",
+      "tier": "medium"
+    },
+    "notes": "Hours-based conversion: 1,200 calls/hr * 8 hrs = 9,600 calls/day. Medium tier: 26.4M tokens/day."
+  },
+  {
+    "id": "heldout-02",
+    "description": "A monthly accounting pipeline processes about 30 million input tokens and 6 million output tokens per month using llama 70b in 8-bit mode. Running at 75% batch utilization with a 5.0s latency allowance.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 1000000,
+      "tokens_out_per_day": 200000,
+      "target_latency_s": 5.0,
+      "utilization": 0.75,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "Per-month conversion (30 days/month): 30M / 30 = 1M/day in, 6M / 30 = 200k/day out. Model nickname 'llama 70b' mapped to 70B int8."
+  },
+  {
+    "id": "heldout-03",
+    "description": "Our marketing team drafts social media blurbs using llama 3.1 8b. We send about half a million prompt tokens daily and expect roughly 100k generated tokens every day, operating at 25% utilization with responsive 1.0s latency.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 500000,
+      "tokens_out_per_day": 100000,
+      "target_latency_s": 1.0,
+      "utilization": 0.25,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Informal quantity parsing: 'about half a million' -> 500,000 and '100k' -> 100,000."
+  },
+  {
+    "id": "heldout-04",
+    "description": "500 active employees, each having 4 chat sessions per day. Each session averages 600 context tokens and 150 response tokens on mistral 7b. System runs at standard 50% utilization with 1.5s latency.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 1200000,
+      "tokens_out_per_day": 300000,
+      "target_latency_s": 1.5,
+      "utilization": 0.50,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Multiplied users x sessions: 500 * 4 = 2,000 sessions/day. Model nickname 'mistral 7b'."
+  },
+  {
+    "id": "heldout-05",
+    "description": "Real-time document QA assistant on llama-3.1-70b int8 receiving 200,000 prompt tokens per hour around the clock, while generating 800,000 completion tokens per day. Utilization is 60% with sub-2-second latency (1.8s).",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 4800000,
+      "tokens_out_per_day": 800000,
+      "target_latency_s": 1.8,
+      "utilization": 0.60,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "Mixed periods: input tokens are per-hour (200k * 24 = 4.8M/day) while output tokens are specified per-day (800k/day)."
+  },
+  {
+    "id": "heldout-06",
+    "description": "E-commerce recommendation ranking: 50 requests per second across 10 peak hours daily. Each request sends 80 tokens and produces 20 tokens using mistral-7b. Running at 65% utilization with tight 0.5s latency requirement.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 144000000,
+      "tokens_out_per_day": 36000000,
+      "target_latency_s": 0.5,
+      "utilization": 0.65,
+      "precision": "fp16",
+      "tier": "large"
+    },
+    "notes": "High throughput request-rate calculation: 50 req/s * 3600 s/hr * 10 hrs = 1.8M requests/day. Large tier (180M tokens/day)."
+  },
+  {
+    "id": "heldout-07",
+    "description": "Legal clause reviewer running on llama 8b fp16. Ingestion is 60M input tokens per month and output is 12M completion tokens per month at 35% utilization and 3.0s latency.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 2000000,
+      "tokens_out_per_day": 400000,
+      "target_latency_s": 3.0,
+      "utilization": 0.35,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Monthly scaling with 'llama 8b' shorthand: 60M/30 = 2M/day in, 12M/30 = 400k/day out."
+  },
+  {
+    "id": "heldout-08",
+    "description": "Global IT service desk ticket classification: 100,000 tickets daily. Each ticket requires 1,500 prompt tokens and returns 300 output tokens on llama 3.1 70b int8. Cluster operates at 80% duty cycle, target latency 2.0s.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 150000000,
+      "tokens_out_per_day": 30000000,
+      "target_latency_s": 2.0,
+      "utilization": 0.80,
+      "precision": "int8",
+      "tier": "large"
+    },
+    "notes": "Large enterprise workload: 100k tickets/day = 180M tokens/day at 80% duty cycle."
+  },
+  {
+    "id": "heldout-09",
+    "description": "Clinical trial protocol screener using mistral 7b. We evaluate 2 million prompt tokens each day and draft 400k tokens of structured criteria daily, targeting 45% utilization and 2.5s latency.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 2000000,
+      "tokens_out_per_day": 400000,
+      "target_latency_s": 2.5,
+      "utilization": 0.45,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Spelled out '2 million' alongside '400k' tokens daily with custom 45% utilization."
+  },
+  {
+    "id": "heldout-10",
+    "description": "Developer coding assistant processing 20,000 snippet completions per day with 800 prompt tokens and 120 output tokens per completion on llama 70b in 8-bit precision. Utilization is 50%, latency 1.2s.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 16000000,
+      "tokens_out_per_day": 2400000,
+      "target_latency_s": 1.2,
+      "utilization": 0.50,
+      "precision": "int8",
+      "tier": "medium"
+    },
+    "notes": "Medium tier code completion workload: 20k completions * 800 = 16M prompt, 20k * 120 = 2.4M completion."
+  },
+  {
+    "id": "heldout-11",
+    "description": "News headline sentiment tagger running on mistral 7b awq. 10,000 queries per hour for 12 hours a day, each query with 250 input tokens and 50 output tokens. 55% utilization, 1.0s latency.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 30000000,
+      "tokens_out_per_day": 6000000,
+      "target_latency_s": 1.0,
+      "utilization": 0.55,
+      "precision": "awq",
+      "tier": "medium"
+    },
+    "notes": "AWQ 4-bit quantization and 12-hour per-day operating window: 10k * 12 = 120k queries/day."
+  },
+  {
+    "id": "heldout-12",
+    "description": "Cybersecurity log anomaly detector on llama 3.1 8b fp16. Every day we stream 50 million input tokens of firewall logs to extract 500,000 tokens of incident flags. 70% sustained utilization, 4.0s latency.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 50000000,
+      "tokens_out_per_day": 500000,
+      "target_latency_s": 4.0,
+      "utilization": 0.70,
+      "precision": "fp16",
+      "tier": "large"
+    },
+    "notes": "Asymmetric 100:1 prompt-to-completion ratio: 50M in / 500k out. Total = 50.5M tokens/day (> 50M threshold -> large tier; corrected from 'medium' per documented tier thresholds)."
+  },
+  {
+    "id": "heldout-13",
+    "description": "Academic grading assistant on llama 3.1 70b int8. 14 million prompt tokens per week and 2.1 million completion tokens per week. 50% target utilization, 3.0s latency.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 2000000,
+      "tokens_out_per_day": 300000,
+      "target_latency_s": 3.0,
+      "utilization": 0.50,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "Weekly rate conversion (7 days/week): 14M / 7 = 2M/day in, 2.1M / 7 = 300k/day out."
+  },
+  {
+    "id": "heldout-14",
+    "description": "We run a generic text classification service with 5,000,000 prompt tokens per day and 1,000,000 completion tokens per day, running at 50% utilization with 2.0s latency requirement.",
+    "expected": {
+      "model_id": null,
+      "tokens_in_per_day": 5000000,
+      "tokens_out_per_day": 1000000,
+      "target_latency_s": 2.0,
+      "utilization": 0.50,
+      "precision": null,
+      "tier": "small"
+    },
+    "notes": "Edge case: No model is specified in the prompt. The extractor must leave model_id as null/None or report a missing model error rather than inventing a default."
+  },
+  {
+    "id": "heldout-15",
+    "description": "Batch document OCR translation on llama-3.1-8b with 10M input tokens and 2M output tokens daily. We want to run the hardware at 150% peak utilization with 5.0s latency.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 10000000,
+      "tokens_out_per_day": 2000000,
+      "target_latency_s": 5.0,
+      "utilization": null,
+      "precision": "fp16",
+      "tier": "medium"
+    },
+    "notes": "Edge case: Impossible utilization of 150% (> 1.0). The extractor must reject or flag this value as invalid (setting utilization to null/None) rather than accepting >1.0."
+  }
+]

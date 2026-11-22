@@ -1,0 +1,142 @@
+[
+  {
+    "id": "review2-01",
+    "description": "Museum kiosk on Llama 3.1 8B (FP16). Budget 420,000 input tokens and 85,000 output tokens per day at 45% utilization. Target latency 1.4 seconds.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 420000,
+      "tokens_out_per_day": 85000,
+      "target_latency_s": 1.4,
+      "utilization": 0.45,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Direct daily totals."
+  },
+  {
+    "id": "review2-02",
+    "description": "Nightly parcel classification on Mistral 7B, INT8, 55% utilization. We send 2,400 requests a day; each request uses 720 prompt tokens and 35 completion tokens. Target latency 0.8 seconds.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 1728000,
+      "tokens_out_per_day": 84000,
+      "target_latency_s": 0.8,
+      "utilization": 0.55,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "2,400 \u00d7 720 and 2,400 \u00d7 35."
+  },
+  {
+    "id": "review2-03",
+    "description": "Each calendar month our transit map service consumes 96M prompt tokens and returns 15M completion tokens on Llama 3.1 70B in INT8. Capacity utilization 70%; target latency 3.2 seconds.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 3200000,
+      "tokens_out_per_day": 500000,
+      "target_latency_s": 3.2,
+      "utilization": 0.7,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "30-day month."
+  },
+  {
+    "id": "review2-04",
+    "description": "For exhibit captions use Qwen 2.5 7B FP16. Over a full 24-hour day the input meter ticks at 12,500 tokens per hour, while the output budget is 95,000 tokens per day. Utilization 30%; target latency 2 seconds.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "tokens_in_per_day": 300000,
+      "tokens_out_per_day": 95000,
+      "target_latency_s": 2,
+      "utilization": 0.3,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Convert input only."
+  },
+  {
+    "id": "review2-05",
+    "description": "Llama 3.3 70B in FP8 handles the archive. Every day the decoder emits 12M output tokens, from 74M input tokens. Set utilization to 62% and target latency to 2.4 seconds.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.3-70b-instruct",
+      "tokens_in_per_day": 74000000,
+      "tokens_out_per_day": 12000000,
+      "target_latency_s": 2.4,
+      "utilization": 0.62,
+      "precision": "fp8",
+      "tier": "large"
+    },
+    "notes": "Output appears before input."
+  },
+  {
+    "id": "review2-06",
+    "description": "Using Llama 3.1 8B FP16 at 50% utilization, prefill gets three quarters of a million prompt tokens daily and decode gets one eighth of a million completion tokens daily. Target latency 1.6 seconds.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 750000,
+      "tokens_out_per_day": 125000,
+      "target_latency_s": 1.6,
+      "utilization": 0.5,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Fractions of a million."
+  },
+  {
+    "id": "review2-07",
+    "description": "The grading queue runs Mistral 7B AWQ at 58% utilization with target latency 2.2 seconds. We run for six hours daily at 25 requests per minute. Each request consumes 260 input tokens and returns 90 output tokens.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 2340000,
+      "tokens_out_per_day": 810000,
+      "target_latency_s": 2.2,
+      "utilization": 0.58,
+      "precision": "int4",
+      "tier": "small"
+    },
+    "notes": "25 \u00d7 60 \u00d7 6 requests. AWQ is labelled int4 by this dataset."
+  },
+  {
+    "id": "review2-08",
+    "description": "Our summarizer uses Llama 3.1 70B INT8. Every day: prompt tokens = 180,000,000; completion tokens = 25,000,000. Target latency 3 seconds. Set utilization to 0.72.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 180000000,
+      "tokens_out_per_day": 25000000,
+      "target_latency_s": 3,
+      "utilization": 0.72,
+      "precision": "int8",
+      "tier": "large"
+    },
+    "notes": "Label-first volume fields and fractional utilization."
+  },
+  {
+    "id": "review2-09",
+    "description": "Qwen 2.5 7B FP16 serves the phone directory. The peak-hour utilization is 64%, but target utilization for sizing is 32%. Use 1.2M prompt tokens and 300k completion tokens each day. Target latency 1.7 seconds.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "tokens_in_per_day": 1200000,
+      "tokens_out_per_day": 300000,
+      "target_latency_s": 1.7,
+      "utilization": 0.32,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Two utilization percentages with explicit target."
+  },
+  {
+    "id": "review2-10",
+    "description": "Barcode quality checks, Mistral 7B FP16. There are 4,000 requests per day, totaling 28,000 input tokens per day and 8,000 output tokens per day across all requests. Target latency 0.7 seconds; utilization 35%.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 28000,
+      "tokens_out_per_day": 8000,
+      "target_latency_s": 0.7,
+      "utilization": 0.35,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Volumes already aggregate, even though the request count is also present."
+  }
+]

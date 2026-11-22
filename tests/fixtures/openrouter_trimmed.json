@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "id": "meta-llama/llama-3.1-8b-instruct",
+      "name": "Meta: Llama 3.1 8B Instruct",
+      "context_length": 131072,
+      "pricing": {
+        "prompt": "0.000000055",
+        "completion": "0.000000055"
+      }
+    },
+    {
+      "id": "meta-llama/llama-3.1-70b-instruct",
+      "name": "Meta: Llama 3.1 70B Instruct",
+      "context_length": 131072,
+      "pricing": {
+        "prompt": "0.00000072",
+        "completion": "0.00000072"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "context_length": 1048576,
+      "pricing": {
+        "prompt": "0.000000006",
+        "completion": "0.0000005"
+      }
+    },
+    {
+      "id": "custom/missing-fields-model",
+      "name": "Custom Model Without Context or Pricing",
+      "context_length": null,
+      "pricing": {}
+    }
+  ]
+}

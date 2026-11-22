@@ -1,0 +1,15 @@
+.venv/
+*.db
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+node_modules/
+scratch/
+presentation-video/
+.claude/
+# keep the built presentation deck (single-file deliverable)
+!presentation-deck/dist/

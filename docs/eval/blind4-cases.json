@@ -1,0 +1,170 @@
+[
+  {
+    "id": "blind4-01",
+    "description": "Real-time voice agent gateway processing 25 inbound audio transcript requests per second continuously 24/7. Each request carries 320 prompt tokens and generates an 80-token response using Llama-3.1-8B-Instruct in BF16 format. SLA requires delivery within 450 ms at 60% sustained cluster utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 691200000,
+      "tokens_out_per_day": 172800000,
+      "utilization": 0.60,
+      "target_latency_s": 0.45,
+      "precision": "bf16",
+      "tier": "large"
+    },
+    "notes": "Continuous per-second rate: 25 req/s * 86,400 s/day = 2,160,000 req/day. Tokens in = 2,160,000 * 320 = 691,200,000. Tokens out = 2,160,000 * 80 = 172,800,000. Millisecond SLA: 450 ms = 0.45 s. Precision: bf16. Large tier."
+  },
+  {
+    "id": "blind4-02",
+    "description": "Warehouse inventory barcode query bot operating during a single 8-hour day shift. The system receives 150 lookups per minute. Every lookup sends 180 prompt tokens and returns a concise 40-token reply on Mistral-7B-Instruct with INT4 quantization. Target response time is 1.2 seconds with 45% target utilization.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 12960000,
+      "tokens_out_per_day": 2880000,
+      "utilization": 0.45,
+      "target_latency_s": 1.2,
+      "precision": "int4",
+      "tier": "medium"
+    },
+    "notes": "Shift-based per-minute rate: 150 lookups/min * 60 min/hr * 8 hrs = 72,000 lookups/day. Tokens in = 72,000 * 180 = 12,960,000. Tokens out = 72,000 * 40 = 2,880,000. Precision: int4. Target latency: 1.2 s. Medium tier."
+  },
+  {
+    "id": "blind4-03",
+    "description": "Fintech compliance audit service processing 35 million prompt tokens and 7 million output tokens each week, operating strictly Monday through Friday (5 working days). Powered by Llama-3.1-70B-Instruct at FP8 precision. Latency budget is 3.5 seconds at 70% daytime utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 7000000,
+      "tokens_out_per_day": 1400000,
+      "utilization": 0.70,
+      "target_latency_s": 3.5,
+      "precision": "fp8",
+      "tier": "small"
+    },
+    "notes": "Weekly volume divided by 5 working days: 35M / 5 = 7,000,000 tokens in/day, 7M / 5 = 1,400,000 tokens out/day. Total = 8,400,000 tokens/day (< 10M threshold -> small tier; corrected from 'medium' per documented tier thresholds). Precision: fp8."
+  },
+  {
+    "id": "blind4-04",
+    "description": "Hospital clinical intake assistant running across two 6-hour nursing shifts daily (12 hours total). Staff submits 2,500 patient summaries per hour. Each summary contains 800 input tokens and produces a 200-token discharge plan using Qwen-2.5-72B-Instruct in BF16. System requires response under 800 milliseconds at 55% utilization.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-72b-instruct",
+      "tokens_in_per_day": 24000000,
+      "tokens_out_per_day": 6000000,
+      "utilization": 0.55,
+      "target_latency_s": 0.8,
+      "precision": "bf16",
+      "tier": "medium"
+    },
+    "notes": "Two 6-hour shifts = 12 active hours. 2,500 summaries/hr * 12 hrs = 30,000 requests/day. Tokens in = 30,000 * 800 = 24,000,000. Tokens out = 30,000 * 200 = 6,000,000. Latency: 800 ms = 0.8 s. Precision: bf16. Medium tier."
+  },
+  {
+    "id": "blind4-05",
+    "description": "Monthly automated legal discovery ingestion pipeline handling 180 million context tokens and 36 million drafted tokens per month using Llama-3.1-70B-Instruct with 8-bit quantization. Latency target is 5.0 seconds at 80% batch utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 6000000,
+      "tokens_out_per_day": 1200000,
+      "utilization": 0.80,
+      "target_latency_s": 5.0,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "Monthly totals divided by standard 30-day billing month: 180M / 30 = 6,000,000 tokens in/day, 36M / 30 = 1,200,000 tokens out/day. Total = 7,200,000 tokens/day (< 10M threshold -> small tier; corrected from 'medium' per documented tier thresholds). Precision: int8."
+  },
+  {
+    "id": "blind4-06",
+    "description": "High-volume customer review classifier processing 10,000 reviews every hour for 10 hours a day. Each review provides 250 prompt tokens and generates 50 completion tokens under 2.0s latency at 50% utilization.",
+    "expected": {
+      "model_id": null,
+      "tokens_in_per_day": 25000000,
+      "tokens_out_per_day": 5000000,
+      "utilization": 0.50,
+      "target_latency_s": 2.0,
+      "precision": null,
+      "tier": "medium"
+    },
+    "notes": "Missing model edge case: No LLM model is specified in the prompt. Model_id must be null / validation note returned. 10,000 req/hr * 10 hrs = 100,000 req/day. Tokens in = 100,000 * 250 = 25,000,000. Tokens out = 100,000 * 50 = 5,000,000. Medium tier."
+  },
+  {
+    "id": "blind4-07",
+    "description": "Streaming document summarizer running on Llama-3.1-8B-Instruct with FP16 precision. We ingest 5,000 articles per day averaging 1,200 prompt tokens per article at 50% utilization with 2.5s latency, but completion length varies and is not specified.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 6000000,
+      "tokens_out_per_day": null,
+      "utilization": 0.50,
+      "target_latency_s": 2.5,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Missing completion size edge case: Input prompt gives 5,000 articles/day * 1,200 prompt tokens = 6,000,000 tokens in/day, but omits completion tokens. Tokens_out_per_day must be null / validation note returned."
+  },
+  {
+    "id": "blind4-08",
+    "description": "E-commerce checkout support assistant handling 10 queries per second throughout a 14-hour daily peak window. Each query averages 500 prompt tokens and 100 generated tokens using Llama-3.1-70B-Instruct at FP8 precision. Strict 600 ms latency requirement at 65% utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 252000000,
+      "tokens_out_per_day": 50400000,
+      "utilization": 0.65,
+      "target_latency_s": 0.6,
+      "precision": "fp8",
+      "tier": "large"
+    },
+    "notes": "Per-second rate during 14-hour window: 10 queries/s * 3600 s/hr * 14 hrs = 504,000 queries/day. Tokens in = 504,000 * 500 = 252,000,000. Tokens out = 504,000 * 100 = 50,400,000. 600 ms = 0.6 s. Precision: fp8. Large tier."
+  },
+  {
+    "id": "blind4-09",
+    "description": "Automated cybersecurity incident triage agent running 24/7 on Mistral-7B-Instruct with INT4 quantization. Receives 60 alert logs per minute. Each alert contains 1,000 input tokens and generates a 150-token assessment. Latency target is 1.5 seconds at 50% utilization.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 86400000,
+      "tokens_out_per_day": 12960000,
+      "utilization": 0.50,
+      "target_latency_s": 1.5,
+      "precision": "int4",
+      "tier": "large"
+    },
+    "notes": "Continuous 24-hour per-minute rate: 60 alerts/min * 60 min/hr * 24 hrs = 86,400 alerts/day. Tokens in = 86,400 * 1,000 = 86,400,000. Tokens out = 86,400 * 150 = 12,960,000. Total = 99,360,000 tokens/day (> 50M threshold -> large tier; corrected from 'medium' per documented tier thresholds). Precision: int4."
+  },
+  {
+    "id": "blind4-10",
+    "description": "Retail customer email drafter running Monday through Saturday (6 operating days per week). We process 12 million prompt tokens and 3 million completion tokens weekly on Llama-3.1-8B-Instruct in BF16 precision. Latency SLA is 750 milliseconds at 40% duty cycle.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 2000000,
+      "tokens_out_per_day": 500000,
+      "utilization": 0.40,
+      "target_latency_s": 0.75,
+      "precision": "bf16",
+      "tier": "small"
+    },
+    "notes": "Weekly volume divided by 6 working days: 12M / 6 = 2,000,000 tokens in/day, 3M / 6 = 500,000 tokens out/day. Latency: 750 ms = 0.75 s. Precision: bf16. Small tier."
+  },
+  {
+    "id": "blind4-11",
+    "description": "Global 24-hour operations center operating across three continuous 8-hour shifts. We run 1,200 incident queries per hour on Llama-3.1-70B-Instruct at FP8 precision. Each query sends 750 context tokens and receives 250 response tokens. Expected latency is 2.2 seconds at 75% utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 21600000,
+      "tokens_out_per_day": 7200000,
+      "utilization": 0.75,
+      "target_latency_s": 2.2,
+      "precision": "fp8",
+      "tier": "medium"
+    },
+    "notes": "Three 8-hour shifts = 24 continuous hours. 1,200 queries/hr * 24 hrs = 28,800 queries/day. Tokens in = 28,800 * 750 = 21,600,000. Tokens out = 28,800 * 250 = 7,200,000. Precision: fp8. Medium tier."
+  },
+  {
+    "id": "blind4-12",
+    "description": "Monthly document extraction pipeline for a regional bank operating 10 hours daily, processing 60 million input tokens and 15 million output tokens each month on Qwen-2.5-72B-Instruct using INT4 precision. Target latency is 900 ms at 60% utilization.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-72b-instruct",
+      "tokens_in_per_day": 2000000,
+      "tokens_out_per_day": 500000,
+      "utilization": 0.60,
+      "target_latency_s": 0.9,
+      "precision": "int4",
+      "tier": "small"
+    },
+    "notes": "Monthly totals divided by 30 days: 60M / 30 = 2,000,000 tokens in/day, 15M / 30 = 500,000 tokens out/day. Latency: 900 ms = 0.9 s. Precision: int4. Small tier."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "review3-01",
+    "description": "At a regional clinic, Llama 3.1 8B FP16 handles 18,000 visits each weekday. Each visit has 1,250 prompt tokens and a 180-token answer. Use 5 operating days per week, 42% utilization, and a 1.1 second latency target.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 22500000,
+      "tokens_out_per_day": 3240000,
+      "utilization": 0.42,
+      "target_latency_s": 1.1,
+      "precision": "fp16",
+      "tier": "medium"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities."
+  },
+  {
+    "id": "review3-02",
+    "description": "Mistral 7B INT8 processes 36,000 prompt tokens weekly and 8,400 completion tokens weekly. The service runs at 55% utilization with a 2.2s target response time.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 5142.857142857143,
+      "tokens_out_per_day": 1200,
+      "utilization": 0.55,
+      "target_latency_s": 2.2,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities."
+  },
+  {
+    "id": "review3-03",
+    "description": "For Llama 3.1 70B, traffic arrives at 40 requests/minute during a 6-hour overnight shift. Each request has 2,600 input tokens and 320 output tokens. Run INT8 at 68% utilization, latency target 1.8 seconds.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 37440000,
+      "tokens_out_per_day": 4608000,
+      "utilization": 0.68,
+      "target_latency_s": 1.8,
+      "precision": "int8",
+      "tier": "medium"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities; 42.048M total tokens/day falls in the extractor's documented 10M-50M medium tier."
+  },
+  {
+    "id": "review3-04",
+    "description": "Qwen 2.5 7B FP16 serves 900 calls per hour, seven hours each weekday, five days weekly. A call averages 540 prompt tokens plus 75 completion tokens. Utilization target is 48%; latency limit 900 ms.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "tokens_in_per_day": 3402000,
+      "tokens_out_per_day": 472500,
+      "utilization": 0.48,
+      "target_latency_s": 0.9,
+      "precision": "fp16",
+      "tier": "small"
+    },
+    "notes": "Independent review case. A weekday is an operating day: 900 calls/hour x 7 hours = 6,300 calls/day; daily totals use 540/75 tokens per call. 3.8745M total tokens/day is small."
+  },
+  {
+    "id": "review3-05",
+    "description": "We need an LLM for receipts, specifically Mistral 7B AWQ. Daily token totals are 3.6 million on the prompt side and 720 thousand generated, utilization 80%, latency below 4 seconds.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 3600000,
+      "tokens_out_per_day": 720000,
+      "utilization": 0.8,
+      "target_latency_s": 4.0,
+      "precision": "awq",
+      "tier": "small"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities."
+  },
+  {
+    "id": "review3-06",
+    "description": "On Llama 3.3 70B FP8, a weekly batch contains 210M prompt tokens and 42M completion tokens. The batch is spread evenly across six working days. Size at 61% utilization and a 2.7 second latency target.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.3-70b-instruct",
+      "tokens_in_per_day": 35000000,
+      "tokens_out_per_day": 7000000,
+      "utilization": 0.61,
+      "target_latency_s": 2.7,
+      "precision": "fp8",
+      "tier": "medium"
+    },
+    "notes": "Independent review case. Weekly totals are spread evenly across six explicitly named working days: 210M/6 and 42M/6. 42M total tokens/day is medium."
+  },
+  {
+    "id": "review3-07",
+    "description": "A support bot using Llama 3.1 8B handles 3.2 requests each second, continuously for 24 hours. Per request, count 110 prompt tokens and 24 completion tokens. Utilization is 52 percent and target latency is 650 milliseconds.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 30412800,
+      "tokens_out_per_day": 6635520,
+      "utilization": 0.52,
+      "target_latency_s": 0.65,
+      "precision": "fp16",
+      "tier": "medium"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities."
+  },
+  {
+    "id": "review3-08",
+    "description": "The Qwen 2.5 7B INT8 deployment sees 72 thousand requests each month. Each request brings 1,800 prompt tokens and returns 260 completion tokens. Assume a 30-day month, 50% utilization, target latency 3.5 seconds.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "tokens_in_per_day": 4320000,
+      "tokens_out_per_day": 624000,
+      "utilization": 0.5,
+      "target_latency_s": 3.5,
+      "precision": "int8",
+      "tier": "small"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities."
+  },
+  {
+    "id": "review3-09",
+    "description": "Llama 3.1 70B BF16, 1,350 requests each business day over a 9-hour shift, Monday to Friday. Per request: 900 prompt tokens, 140 completion tokens. Utilization 73%, latency target 2.1s.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 1215000,
+      "tokens_out_per_day": 189000,
+      "utilization": 0.73,
+      "target_latency_s": 2.1,
+      "precision": "bf16",
+      "tier": "small"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities."
+  },
+  {
+    "id": "review3-10",
+    "description": "For Mistral 7B, we have 18k prompts each day, averaging 2,000 input tokens apiece and 250 generated tokens apiece. Use FP16, 38% utilization, and a 1.3-second target latency.",
+    "expected": {
+      "model_id": "mistralai/mistral-7b-instruct",
+      "tokens_in_per_day": 36000000,
+      "tokens_out_per_day": 4500000,
+      "utilization": 0.38,
+      "target_latency_s": 1.3,
+      "precision": "fp16",
+      "tier": "medium"
+    },
+    "notes": "Independent review case. Daily token totals are calculated from the explicit request or period quantities; 40.5M total tokens/day falls in the extractor's 10M-50M medium tier."
+  }
+]

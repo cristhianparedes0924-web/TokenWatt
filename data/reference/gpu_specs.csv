@@ -1,0 +1,22 @@
+gpu_name,vram_gb,tdp_watts,source_url
+RTX 4090,24,450,https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/
+RTX 4090D,24,425,https://www.techpowerup.com/gpu-specs/geforce-rtx-4090-d.c4187
+RTX 3090,24,350,https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090/
+RTX 5090,32,600,https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/
+RTX 5080,16,400,https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/
+RTX 5070,12,250,https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070/
+RTX 5070 Ti,16,300,https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-ti/
+A100 PCIE,80,300,https://www.nvidia.com/en-us/data-center/a100/
+A100 SXM4,80,400,https://www.nvidia.com/en-us/data-center/a100/
+H100 PCIE,80,350,https://www.nvidia.com/en-us/data-center/h100/
+H100 SXM,80,700,https://www.nvidia.com/en-us/data-center/h100/
+H100 NVL,94,350,https://resources.nvidia.com/en-us-tensor-core/nvidia-h100-nvl-datasheet
+L40S,48,350,https://www.nvidia.com/en-us/data-center/l40s/
+L40,48,300,https://www.nvidia.com/en-us/data-center/l40/
+RTX 6000Ada,48,300,https://www.nvidia.com/en-us/design-visualization/rtx-6000/
+RTX PRO 6000 S,48,300,https://www.nvidia.com/en-us/design-visualization/rtx-6000/
+RTX PRO 6000 WS,48,300,https://www.nvidia.com/en-us/design-visualization/rtx-6000/
+RTX PRO 5000,32,250,https://www.nvidia.com/en-us/design-visualization/rtx-5000/
+RTX A6000,48,300,https://www.nvidia.com/en-us/design-visualization/rtx-a6000/
+RTX A5000,24,230,https://www.nvidia.com/en-us/design-visualization/rtx-a5000/
+Tesla V100,32,250,https://www.nvidia.com/en-us/data-center/v100/

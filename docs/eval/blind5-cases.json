@@ -1,0 +1,170 @@
+[
+  {
+    "id": "blind5-01",
+    "description": "We run Llama 3.1 70B Instruct in BF16 continuously 24x7, handling 4 requests per second where each request carries 320 input tokens and produces 65 output tokens, with a 350 ms target latency at 68% cluster utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 110592000,
+      "tokens_out_per_day": 22464000,
+      "utilization": 0.68,
+      "target_latency_s": 0.35,
+      "precision": "bf16",
+      "tier": "large"
+    },
+    "notes": "24x7 = 86,400 s/day. 4 req/s * 86,400 s/day = 345,600 req/day. Prompt: 345,600 * 320 = 110,592,000 tokens/day. Completion: 345,600 * 65 = 22,464,000 tokens/day. Total = 133,056,000 (> 50M -> large). 350 ms = 0.35 s. Precision: bf16. Utilization: 0.68."
+  },
+  {
+    "id": "blind5-02",
+    "description": "Our desk deploys Qwen 2.5 72B Instruct with FP8 weights during a 10-hour daily market window at 1.5 requests per second, each generating a 140-token reply from 700 prompt tokens, with target latency capped at 0.9s and utilization of 45%.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-72b-instruct",
+      "tokens_in_per_day": 37800000,
+      "tokens_out_per_day": 7560000,
+      "utilization": 0.45,
+      "target_latency_s": 0.9,
+      "precision": "fp8",
+      "tier": "medium"
+    },
+    "notes": "10-hour window = 36,000 s/day. 1.5 req/s * 36,000 s/day = 54,000 req/day. Prompt: 54,000 * 700 = 37,800,000 tokens/day. Completion: 54,000 * 140 = 7,560,000 tokens/day. Total = 45,360,000 (10M-50M -> medium). Latency: 0.9 s. Precision: fp8. Utilization: 0.45."
+  },
+  {
+    "id": "blind5-03",
+    "description": "An insurance team runs Llama 3.3 70B Instruct in INT8 across two 7-hour shifts per day, evaluating 25 claims per minute with 1,100 input tokens and 250 generated tokens per claim, a response time limit of 1500 milliseconds, and running at 60% utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.3-70b-instruct",
+      "tokens_in_per_day": 23100000,
+      "tokens_out_per_day": 5250000,
+      "utilization": 0.6,
+      "target_latency_s": 1.5,
+      "precision": "int8",
+      "tier": "medium"
+    },
+    "notes": "Compound shift: 2 * 7 hours = 14 hours/day = 840 min/day. 25 claims/min * 840 min/day = 21,000 claims/day. Prompt: 21,000 * 1,100 = 23,100,000 tokens/day. Completion: 21,000 * 250 = 5,250,000 tokens/day. Total = 28,350,000 (10M-50M -> medium). 1500 milliseconds = 1.5 s. Precision: int8. Utilization: 0.60."
+  },
+  {
+    "id": "blind5-04",
+    "description": "A security router invokes Llama 3.1 8B Instruct quantized to INT4 for 3,200 packets per hour over a 12-hour daily shift, reading 180 prompt tokens and emitting 45 output tokens per packet under an SLA latency of 220 ms at 75% target utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "tokens_in_per_day": 6912000,
+      "tokens_out_per_day": 1728000,
+      "utilization": 0.75,
+      "target_latency_s": 0.22,
+      "precision": "int4",
+      "tier": "small"
+    },
+    "notes": "12-hour shift: 3,200 packets/hr * 12 hr/day = 38,400 packets/day. Prompt: 38,400 * 180 = 6,912,000 tokens/day. Completion: 38,400 * 45 = 1,728,000 tokens/day. Total = 8,640,000 (< 10M -> small). 220 ms = 0.22 s. Precision: int4. Utilization: 0.75."
+  },
+  {
+    "id": "blind5-05",
+    "description": "Finance operations processes 1,250 invoices per hour across two 6-hour processing shifts daily using Gemma 3 27B with AWQ quantization, feeding 900 prompt tokens and expecting a 210-token completion per invoice, with a 1.2s target response time and 55% duty cycle.",
+    "expected": {
+      "model_id": "google/gemma-3-27b-it",
+      "tokens_in_per_day": 13500000,
+      "tokens_out_per_day": 3150000,
+      "utilization": 0.55,
+      "target_latency_s": 1.2,
+      "precision": "awq",
+      "tier": "medium"
+    },
+    "notes": "Compound shift: 2 * 6 hours = 12 hours/day. 1,250 invoices/hr * 12 hr/day = 15,000 invoices/day. Prompt: 15,000 * 900 = 13,500,000 tokens/day. Completion: 15,000 * 210 = 3,150,000 tokens/day. Total = 16,650,000 (10M-50M -> medium). Latency: 1.2 s. Precision: awq. Utilization: 0.55."
+  },
+  {
+    "id": "blind5-06",
+    "description": "A call-center pipeline runs Mistral Nemo in FP16 24 hours a day to transcribe and tag 4,500 audio segments per hour; each segment uses 500 input tokens and produces a 120-token answer with 640 milliseconds max latency at 80% utilization.",
+    "expected": {
+      "model_id": "mistralai/mistral-nemo",
+      "tokens_in_per_day": 54000000,
+      "tokens_out_per_day": 12960000,
+      "utilization": 0.8,
+      "target_latency_s": 0.64,
+      "precision": "fp16",
+      "tier": "large"
+    },
+    "notes": "24 hr/day: 4,500 audio segments/hr * 24 hr/day = 108,000 segments/day. Prompt: 108,000 * 500 = 54,000,000 tokens/day. Completion: 108,000 * 120 = 12,960,000 tokens/day. Total = 66,960,000 (> 50M -> large). 640 milliseconds = 0.64 s. Precision: fp16. Utilization: 0.80."
+  },
+  {
+    "id": "blind5-07",
+    "description": "A hospital summarization workflow handles 750 medical notes per hour during an 8-hour clinic shift in bf16 precision, averaging 850 prompt tokens and 190 completion tokens per note; latency must stay below 950 ms with utilization set to 40%.",
+    "expected": {
+      "model_id": null,
+      "tokens_in_per_day": 5100000,
+      "tokens_out_per_day": 1140000,
+      "utilization": 0.4,
+      "target_latency_s": 0.95,
+      "precision": "bf16",
+      "tier": "small"
+    },
+    "notes": "Missing model edge case: no model stated -> model_id: null (validation note expected). 8-hour shift: 750 notes/hr * 8 hr/day = 6,000 notes/day. Prompt: 6,000 * 850 = 5,100,000 tokens/day. Completion: 6,000 * 190 = 1,140,000 tokens/day. Total = 6,240,000 (< 10M -> small). 950 ms = 0.95 s. Precision: bf16. Utilization: 0.40."
+  },
+  {
+    "id": "blind5-08",
+    "description": "Our developer platform reviews 900 PR diffs per hour across a 9-hour engineering workday using Qwen 2.5 Coder 32B Instruct with AWQ weights, passing 1,600 input tokens per diff at 35% cluster utilization and a target turnaround of 2.4s.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-coder-32b-instruct",
+      "tokens_in_per_day": 12960000,
+      "tokens_out_per_day": null,
+      "utilization": 0.35,
+      "target_latency_s": 2.4,
+      "precision": "awq",
+      "tier": null
+    },
+    "notes": "Missing completion length edge case: output tokens per diff not stated -> tokens_out_per_day: null and tier: null (validation note expected). 9-hour workday: 900 diffs/hr * 9 hr/day = 8,100 diffs/day. Prompt: 8,100 * 1,600 = 12,960,000 tokens/day. Latency: 2.4 s. Precision: awq. Utilization: 0.35."
+  },
+  {
+    "id": "blind5-09",
+    "description": "Running Mixtral 8x22B Instruct in fp8 over a 4-day operating week (Monday through Thursday), our batch pipeline consumes 84M prompt tokens and produces 22M generated tokens each week with a 780 ms response SLA.",
+    "expected": {
+      "model_id": "mistralai/mixtral-8x22b-instruct",
+      "tokens_in_per_day": 21000000,
+      "tokens_out_per_day": 5500000,
+      "utilization": 0.5,
+      "target_latency_s": 0.78,
+      "precision": "fp8",
+      "tier": "medium"
+    },
+    "notes": "Unstated utilization edge case: utilization omitted -> default 0.50 (utilization_assumed: true expected). 4-day operating week: Prompt: 84,000,000 / 4 = 21,000,000 tokens/day. Completion: 22,000,000 / 4 = 5,500,000 tokens/day. Total = 26,500,000 (10M-50M -> medium). 780 ms = 0.78 s. Precision: fp8."
+  },
+  {
+    "id": "blind5-10",
+    "description": "Customer support runs Qwen 2.5 7B Instruct in int4 across a 5-day business week, resolving 20,000 tickets per week where each ticket averages 1,200 input tokens and a 350-token response, keeping latency at 0.65s or faster with 85% utilization.",
+    "expected": {
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "tokens_in_per_day": 4800000,
+      "tokens_out_per_day": 1400000,
+      "utilization": 0.85,
+      "target_latency_s": 0.65,
+      "precision": "int4",
+      "tier": "small"
+    },
+    "notes": "5-day business week: 20,000 tickets / 5 days = 4,000 tickets/day. Prompt: 4,000 * 1,200 = 4,800,000 tokens/day. Completion: 4,000 * 350 = 1,400,000 tokens/day. Total = 6,200,000 (< 10M -> small). Latency: 0.65 s. Precision: int4. Utilization: 0.85."
+  },
+  {
+    "id": "blind5-11",
+    "description": "On a 6-day operating week, our retail analytics service runs Llama 3.1 70B Instruct in fp16 precision, processing 312 million input tokens and 72 million output tokens every week with a target latency of 1250 milliseconds and 0.70 utilization.",
+    "expected": {
+      "model_id": "meta-llama/llama-3.1-70b-instruct",
+      "tokens_in_per_day": 52000000,
+      "tokens_out_per_day": 12000000,
+      "utilization": 0.7,
+      "target_latency_s": 1.25,
+      "precision": "fp16",
+      "tier": "large"
+    },
+    "notes": "6-day operating week: Prompt: 312,000,000 / 6 = 52,000,000 tokens/day. Completion: 72,000,000 / 6 = 12,000,000 tokens/day. Total = 64,000,000 (> 50M -> large). 1250 milliseconds = 1.25 s. Precision: fp16. Utilization: 0.70."
+  },
+  {
+    "id": "blind5-12",
+    "description": "Each month we analyze 450 thousand contracts with Microsoft Phi-4 at int8 precision, generating a 280-token completion from 1,450 prompt tokens per contract within a 1.6 seconds latency budget at 52% cluster utilization.",
+    "expected": {
+      "model_id": "microsoft/phi-4",
+      "tokens_in_per_day": 21750000,
+      "tokens_out_per_day": 4200000,
+      "utilization": 0.52,
+      "target_latency_s": 1.6,
+      "precision": "int8",
+      "tier": "medium"
+    },
+    "notes": "Monthly (/30 days): 450,000 / 30 = 15,000 contracts/day. Prompt: 15,000 * 1,450 = 21,750,000 tokens/day. Completion: 15,000 * 280 = 4,200,000 tokens/day. Total = 25,950,000 (10M-50M -> medium). Latency: 1.6 s. Precision: int8. Utilization: 0.52."
+  }
+]
