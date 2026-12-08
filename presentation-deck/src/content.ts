@@ -171,11 +171,11 @@ export const SLIDES: SlideDef[] = [
   {
     id: "demo",
     title: "Live demo",
-    steps: 1,
-    time: "6:00–8:30",
+    steps: 5,
+    time: "4:15–5:45",
     speaker: SPEAKERS.juliana,
-    say: "Now let's see it live. Terminal: sync --offline (118 models, 124 offers), compare at 25M tokens a day ($18 vs $38.47, 84 GB, 31.2 kWh), breakeven (53,432,099). Dashboard: chart and 'Show the math'. AI assistant tab (12.96M / 2.59M, utilization assumed 50%). Full narration in docs/SCRIPT.md.",
-    tip: "2:30 run sheet in docs/DEMO.md. 1) `tokenwatt sync --offline` (118 models, 124 offers). 2) `tokenwatt compare --model meta-llama/llama-3.1-70b-instruct --tokens-in 20M --tokens-out 5M --gpu \"A100 SXM4\" --tps 580` ($18 vs $38.47, 84 GB, 31.20 kWh). 3) `tokenwatt breakeven ... --gpus 4 --prompt-ratio 0.80 --tps 580` (53,432,099). 4) Streamlit at localhost:8501: step chart, 'Show the math', AI assistant tab. Fallback: offline sync + rules provider + docs/ui screenshots.",
+    say: "Let's see it live. (→) Here's the example from the start: 25 million tokens a day. The API costs $18, self-hosting $38.47, and the model needs 84 GB. (→) Break-even is 53.4 million tokens a day, and the table shows the steps. (→) The same engine in the dashboard. The blue line is the API, the orange steps are servers, and the diamond is the break-even. (→) And in plain English: it extracts the daily tokens, and it tells us it assumed 50% utilization instead of hiding it.",
+    tip: "Every demo step is a slide state, so no app switching is needed. The screens are real output: `tokenwatt compare` and `tokenwatt breakeven` on the offline sample data, then the Streamlit dashboard and the AI assistant (rules extractor). Optional live version: docs/DEMO.md.",
   },
   {
     id: "challenges",

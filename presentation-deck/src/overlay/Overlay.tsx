@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { BREAKEVEN_CMD, BREAKEVEN_OUT, COMPARE_CMD, COMPARE_OUT } from "../demoOutput";
+import demoDashUrl from "../assets/demo-dashboard-chart.png";
+import demoAssistUrl from "../assets/demo-assistant-result.png";
 import { BREAKEVEN_MAX, COURSE, M1_FEEDBACK, N, SLIDES, TEAM, costsAt } from "../content";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -360,20 +363,71 @@ function QualitySlide({ step }: { step: number }) {
   );
 }
 
-function DemoSlide() {
+const HILITE = /Daily Cost|API IS CHEAPER|Required VRAM|Financial Break-Even|Parity|^100,000,000|^200,000,000/;
+
+/** A macOS-style window that fills the stage for one demo step. */
+function DemoWindow({ show, title, dark, children }: { show: boolean; title: string; dark?: boolean; children: ReactNode }) {
+  return (
+    <R show={show} delay={0.15} y={30} style={{ position: "absolute", left: 112, top: 40, width: 1640, height: 985 }}>
+      <div className={`demo-window${dark ? " dark" : ""}`}>
+        <div className="demo-bar">
+          <i style={{ background: "#ff5f56" }} />
+          <i style={{ background: "#ffbd2e" }} />
+          <i style={{ background: "#27c93f" }} />
+          <span>{title}</span>
+        </div>
+        <div className="demo-body">{children}</div>
+      </div>
+    </R>
+  );
+}
+
+function Terminal({ cmd, out, step }: { cmd: string; out: string[]; step: boolean }) {
+  return (
+    <pre className="demo-term">
+      <span className="demo-prompt">(.venv) TokenWatt % </span>
+      {cmd}
+      {"\n"}
+      {out.map((l, i) => (
+        <motion.span
+          key={i}
+          className={HILITE.test(l) ? "hl" : /^[=-]{10,}/.test(l) ? "rule" : undefined}
+          initial={{ opacity: 0 }}
+          animate={step ? { opacity: 1, transition: { delay: 0.9 + i * 0.025, duration: 0.2 } } : { opacity: 0 }}
+        >
+          {l + "\n"}
+        </motion.span>
+      ))}
+    </pre>
+  );
+}
+
+function DemoSlide({ step }: { step: number }) {
   return (
     <div className="layer">
-      <R delay={0.3} style={{ position: "absolute", left: 112, top: 330 }}>
+      <R show={step === 0} delay={0.3} style={{ position: "absolute", left: 112, top: 330 }}>
         <span className="pill red" style={{ fontSize: 30 }}>
           <motion.i className="dot" animate={{ opacity: [1, 0.25, 1] }} transition={{ duration: 1.2, repeat: Infinity }} /> LIVE
         </span>
       </R>
-      <R delay={0.45} style={{ position: "absolute", left: 104, top: 420, font: "700 150px/1 var(--display)", letterSpacing: "-0.05em" }}>
+      <R show={step === 0} delay={0.45} style={{ position: "absolute", left: 104, top: 420, font: "700 150px/1 var(--display)", letterSpacing: "-0.05em" }}>
         Demo
       </R>
-      <R delay={0.7} className="sub" style={{ position: "absolute", left: 112, top: 600 }}>
+      <R show={step === 0} delay={0.7} className="sub" style={{ position: "absolute", left: 112, top: 600 }}>
         CLI · Dashboard · AI assistant
       </R>
+      <DemoWindow show={step === 1} title="Terminal — tokenwatt compare" dark>
+        <Terminal cmd={COMPARE_CMD} out={COMPARE_OUT} step={step === 1} />
+      </DemoWindow>
+      <DemoWindow show={step === 2} title="Terminal — tokenwatt breakeven" dark>
+        <Terminal cmd={BREAKEVEN_CMD} out={BREAKEVEN_OUT} step={step === 2} />
+      </DemoWindow>
+      <DemoWindow show={step === 3} title="localhost:8501 — TokenWatt dashboard">
+        <img src={demoDashUrl} alt="TokenWatt dashboard: cost by daily volume" className="demo-shot" />
+      </DemoWindow>
+      <DemoWindow show={step === 4} title="localhost:8501 — Sizing assistant (AI)">
+        <img src={demoAssistUrl} alt="TokenWatt AI sizing assistant result" className="demo-shot" />
+      </DemoWindow>
     </div>
   );
 }
@@ -550,7 +604,7 @@ export function Overlay({
         {id === "esg" && <EsgSlide step={step} />}
         {id === "ai" && <AiSlide step={step} />}
         {id === "quality" && <QualitySlide step={step} />}
-        {id === "demo" && <DemoSlide />}
+        {id === "demo" && <DemoSlide step={step} />}
         {id === "challenges" && <ChallengesSlide step={step} />}
         {id === "next" && <NextSlide step={step} />}
         {id === "takeaways" && <TakeawaysSlide step={step} />}
