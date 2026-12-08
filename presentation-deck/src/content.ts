@@ -104,7 +104,7 @@ export const SLIDES: SlideDef[] = [
     steps: 3,
     time: "0:30–1:30",
     speaker: SPEAKERS.cristhian,
-    say: "So who actually has this problem? Three people in any company that deploys an open model. The CTO or the FinOps team, who pay the inference bill every month. The engineering lead, who has to pick hardware that can hold the model. And the sustainability team, who now have to report the electricity and the Scope 2 emissions. (→) And guessing is expensive. With Llama 3.1 70B at 25 million tokens a day, picking the wrong option more than doubles the bill: $38.47 a day instead of $18. At 200 million tokens a day, the hardware choice alone changes electricity use by 85%. (→) So our problem fits in one question: at our daily volume, do we pay per token or rent GPUs, and what does each choice really cost in money, memory and carbon?",
+    say: "So who actually has this problem? Three people in any company that deploys an open model. The CTO or the FinOps team, who pay the inference bill every month. The engineering lead, who has to pick hardware that can hold the model. And the sustainability team, who now have to report the electricity and the Scope 2 emissions. (→) And guessing is expensive. With Llama 3.1 70B at 25 million tokens a day, picking the wrong option more than doubles the bill: $38.47 a day instead of $18. That's the 2.1 times. At 200 million tokens a day, the hardware choice alone changes electricity use by 85%. (→) So our problem fits in one question: at our daily volume, do we pay per token or rent GPUs, and what does each choice really cost in money, memory and carbon?",
     tip: "Supported by docs/SPEC.md §1, docs/DATA.md, and docs/ideation-v2/round3-agy8132b.md. All numbers come directly from the TokenWatt engine.",
   },
   {
@@ -130,7 +130,7 @@ export const SLIDES: SlideDef[] = [
     steps: 3,
     time: "3:10–3:45",
     speaker: SPEAKERS.cristhian,
-    say: "Rule 1: the model has to fit. Llama 70B at 8-bit precision is 70 billion parameters at one byte each, plus 20% headroom for the cache. That's 84 GB of GPU memory. (→) So this cheap 48 GB GPU isn't a bargain, it's impossible: it's 36 GB short. TokenWatt rejects it instead of showing fake savings. (→) A server with four A100s has 160 GB, so the model fits.",
+    say: "Rule 1: the model has to fit. Llama 70B at 8-bit precision is 70 billion parameters at one byte each, plus 20% headroom for the cache. That's 84 GB of GPU memory. (→) So this cheap 48 GB GPU isn't a bargain, it's impossible: it's 36 GB short. TokenWatt rejects it instead of showing fake savings. (→) A server with four A100s has 160 GB, so the model fits, with 76 GB to spare.",
     tip: "If asked: the 48 GB RTX 4090 is a modified card listed on Vast.ai; a stock 4090 has 24 GB, so it is even further short.",
   },
   {
@@ -139,7 +139,7 @@ export const SLIDES: SlideDef[] = [
     steps: 4,
     time: "3:45–4:30",
     speaker: SPEAKERS.cristhian,
-    say: "Rule 2: GPU load. Reading a prompt takes a GPU about a tenth of the work of writing an answer, so we weight prompt tokens at 0.1. At 25 million tokens a day, the API costs $18 and one four-A100 server costs $38.47. The API wins. (→) The two lines cross at 53.4 million tokens a day. (→) But at 100 million we need a second server, and the API wins again. That's the step function. (→) At 200 million, three servers cost $115 a day against $144 for the API: about $860 a month saved.",
+    say: "Rule 2: GPU load. Reading a prompt takes a GPU about a tenth of the work of writing an answer, so we weight prompt tokens at 0.1. The orange line is the API; the blue steps are rented servers. At 25 million tokens a day, the API costs $18 and one four-A100 server costs $38.47. The API wins. (→) The two lines cross at 53.4 million tokens a day. (→) But at 100 million we need a second server, and the API wins again. That's the step function. (→) At 200 million, three servers cost $115 a day against $144 for the API: about $860 a month saved. The green parts of the axis are where renting is cheaper.",
     tip: "The slider is live: drag it during Q&A to answer 'what about X tokens a day?'.",
   },
   {
@@ -157,7 +157,7 @@ export const SLIDES: SlideDef[] = [
     steps: 4,
     time: "5:00–5:40",
     speaker: SPEAKERS.juliana,
-    say: "Thanks, Cristhian. Managers don't think in tokens. They say things like \"20 requests a minute over a 12-hour shift.\" So we built an AI sizing assistant. But language models are bad at arithmetic, so we set a strict rule. (→) The AI only reads the sentence and turns it into structured JSON. (→) Python does every calculation. (→) We tested it on 79 hand-written cases. Our rules-based parser gets 86.1% right, and a small local model, Qwen 2.5 with 3 billion parameters, gets 83.5%.",
+    say: "Thanks, Cristhian. Managers don't think in tokens and GPUs. They write sentences like this one, so we built an AI sizing assistant that reads them. But language models are bad at arithmetic, so we set a strict rule. (→) The AI only reads the sentence and turns it into structured JSON: the model and the two daily volumes. Nothing else. (→) Then Python does every calculation. Here: $18 a day on the API. (→) We tested this on 79 hand-written cases. Our rules-based parser gets 86.1% right, and a small local model, Qwen 2.5 with 3 billion parameters, gets 83.5%.",
     tip: "Only workloads.json (20 cases) was used for tuning; 59 cases across 5 suites stayed held out/blind. Local LLM score includes 2.5% (2/79) logged fallback to rules.",
   },
   {
@@ -174,7 +174,7 @@ export const SLIDES: SlideDef[] = [
     steps: 1,
     time: "6:00–8:30",
     speaker: SPEAKERS.juliana,
-    say: "Now let's see it live. Load the data (sync --offline), compare at 25M tokens a day ($18 vs $38.47, 84 GB, 31.2 kWh), break-even (53,432,099), the dashboard chart and 'Show the math', then the AI assistant (12.96M / 2.59M, utilization assumed 50%). Full narration in docs/SCRIPT.md.",
+    say: "Now let's see it live. Terminal: sync --offline (118 models, 124 offers), compare at 25M tokens a day ($18 vs $38.47, 84 GB, 31.2 kWh), breakeven (53,432,099). Dashboard: chart and 'Show the math'. AI assistant tab (12.96M / 2.59M, utilization assumed 50%). Full narration in docs/SCRIPT.md.",
     tip: "2:30 run sheet in docs/DEMO.md. 1) `tokenwatt sync --offline` (118 models, 124 offers). 2) `tokenwatt compare --model meta-llama/llama-3.1-70b-instruct --tokens-in 20M --tokens-out 5M --gpu \"A100 SXM4\" --tps 580` ($18 vs $38.47, 84 GB, 31.20 kWh). 3) `tokenwatt breakeven ... --gpus 4 --prompt-ratio 0.80 --tps 580` (53,432,099). 4) Streamlit at localhost:8501: step chart, 'Show the math', AI assistant tab. Fallback: offline sync + rules provider + docs/ui screenshots.",
   },
   {

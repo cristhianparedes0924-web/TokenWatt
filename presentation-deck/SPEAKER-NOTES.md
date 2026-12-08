@@ -2,7 +2,7 @@
 
 Generated from `src/content.ts` by `npm run notes`. Press **→** wherever you see ▸.
 
-Spoken script ≈ 396 s at 150 words/min, plus the 2:30 live demo ≈ 9:06 of 10:00.
+Spoken script ≈ 415 s at 150 words/min, plus the 2:30 live demo ≈ 9:25 of 10:00.
 
 ## Before you start
 
@@ -18,9 +18,9 @@ Good morning. I'm Cristhian Paredes, and this is Juliana Salcedo. Our project is
 
 ## 2. The real problem
 
-*Cristhian Paredes · 0:30–1:30 · 3 reveals · ~53 s*
+*Cristhian Paredes · 0:30–1:30 · 3 reveals · ~55 s*
 
-So who actually has this problem? Three people in any company that deploys an open model. The CTO or the FinOps team, who pay the inference bill every month. The engineering lead, who has to pick hardware that can hold the model. And the sustainability team, who now have to report the electricity and the Scope 2 emissions. ▸ And guessing is expensive. With Llama 3.1 70B at 25 million tokens a day, picking the wrong option more than doubles the bill: $38.47 a day instead of $18. At 200 million tokens a day, the hardware choice alone changes electricity use by 85%. ▸ So our problem fits in one question: at our daily volume, do we pay per token or rent GPUs, and what does each choice really cost in money, memory and carbon?
+So who actually has this problem? Three people in any company that deploys an open model. The CTO or the FinOps team, who pay the inference bill every month. The engineering lead, who has to pick hardware that can hold the model. And the sustainability team, who now have to report the electricity and the Scope 2 emissions. ▸ And guessing is expensive. With Llama 3.1 70B at 25 million tokens a day, picking the wrong option more than doubles the bill: $38.47 a day instead of $18. That's the 2.1 times. At 200 million tokens a day, the hardware choice alone changes electricity use by 85%. ▸ So our problem fits in one question: at our daily volume, do we pay per token or rent GPUs, and what does each choice really cost in money, memory and carbon?
 
 > **Tip:** Supported by docs/SPEC.md §1, docs/DATA.md, and docs/ideation-v2/round3-agy8132b.md. All numbers come directly from the TokenWatt engine.
 
@@ -40,17 +40,17 @@ Our approach has three layers. First, real data. We pull 118 models and their pr
 
 ## 5. Rule 1: memory
 
-*Cristhian Paredes · 3:10–3:45 · 3 reveals · ~27 s*
+*Cristhian Paredes · 3:10–3:45 · 3 reveals · ~29 s*
 
-Rule 1: the model has to fit. Llama 70B at 8-bit precision is 70 billion parameters at one byte each, plus 20% headroom for the cache. That's 84 GB of GPU memory. ▸ So this cheap 48 GB GPU isn't a bargain, it's impossible: it's 36 GB short. TokenWatt rejects it instead of showing fake savings. ▸ A server with four A100s has 160 GB, so the model fits.
+Rule 1: the model has to fit. Llama 70B at 8-bit precision is 70 billion parameters at one byte each, plus 20% headroom for the cache. That's 84 GB of GPU memory. ▸ So this cheap 48 GB GPU isn't a bargain, it's impossible: it's 36 GB short. TokenWatt rejects it instead of showing fake savings. ▸ A server with four A100s has 160 GB, so the model fits, with 76 GB to spare.
 
 > **Tip:** If asked: the 48 GB RTX 4090 is a modified card listed on Vast.ai; a stock 4090 has 24 GB, so it is even further short.
 
 ## 6. Rule 2: load & cost
 
-*Cristhian Paredes · 3:45–4:30 · 4 reveals · ~37 s*
+*Cristhian Paredes · 3:45–4:30 · 4 reveals · ~46 s*
 
-Rule 2: GPU load. Reading a prompt takes a GPU about a tenth of the work of writing an answer, so we weight prompt tokens at 0.1. At 25 million tokens a day, the API costs $18 and one four-A100 server costs $38.47. The API wins. ▸ The two lines cross at 53.4 million tokens a day. ▸ But at 100 million we need a second server, and the API wins again. That's the step function. ▸ At 200 million, three servers cost $115 a day against $144 for the API: about $860 a month saved.
+Rule 2: GPU load. Reading a prompt takes a GPU about a tenth of the work of writing an answer, so we weight prompt tokens at 0.1. The orange line is the API; the blue steps are rented servers. At 25 million tokens a day, the API costs $18 and one four-A100 server costs $38.47. The API wins. ▸ The two lines cross at 53.4 million tokens a day. ▸ But at 100 million we need a second server, and the API wins again. That's the step function. ▸ At 200 million, three servers cost $115 a day against $144 for the API: about $860 a month saved. The green parts of the axis are where renting is cheaper.
 
 > **Tip:** The slider is live: drag it during Q&A to answer 'what about X tokens a day?'.
 
@@ -64,9 +64,9 @@ Rule 3: energy. At that same 200 million tokens a day, three A100 servers, twelv
 
 ## 8. AI assistant
 
-*Juliana Salcedo · 5:00–5:40 · 4 reveals · ~32 s*
+*Juliana Salcedo · 5:00–5:40 · 4 reveals · ~39 s*
 
-Thanks, Cristhian. Managers don't think in tokens. They say things like "20 requests a minute over a 12-hour shift." So we built an AI sizing assistant. But language models are bad at arithmetic, so we set a strict rule. ▸ The AI only reads the sentence and turns it into structured JSON. ▸ Python does every calculation. ▸ We tested it on 79 hand-written cases. Our rules-based parser gets 86.1% right, and a small local model, Qwen 2.5 with 3 billion parameters, gets 83.5%.
+Thanks, Cristhian. Managers don't think in tokens and GPUs. They write sentences like this one, so we built an AI sizing assistant that reads them. But language models are bad at arithmetic, so we set a strict rule. ▸ The AI only reads the sentence and turns it into structured JSON: the model and the two daily volumes. Nothing else. ▸ Then Python does every calculation. Here: $18 a day on the API. ▸ We tested this on 79 hand-written cases. Our rules-based parser gets 86.1% right, and a small local model, Qwen 2.5 with 3 billion parameters, gets 83.5%.
 
 > **Tip:** Only workloads.json (20 cases) was used for tuning; 59 cases across 5 suites stayed held out/blind. Local LLM score includes 2.5% (2/79) logged fallback to rules.
 
@@ -80,7 +80,7 @@ To trust the numbers, we test them. All 226 automated tests pass, across 16 test
 
 *Juliana Salcedo · 6:00–8:30*
 
-Now let's see it live. Load the data (sync --offline), compare at 25M tokens a day ($18 vs $38.47, 84 GB, 31.2 kWh), break-even (53,432,099), the dashboard chart and 'Show the math', then the AI assistant (12.96M / 2.59M, utilization assumed 50%). Full narration in docs/SCRIPT.md.
+Now let's see it live. Terminal: sync --offline (118 models, 124 offers), compare at 25M tokens a day ($18 vs $38.47, 84 GB, 31.2 kWh), breakeven (53,432,099). Dashboard: chart and 'Show the math'. AI assistant tab (12.96M / 2.59M, utilization assumed 50%). Full narration in docs/SCRIPT.md.
 
 > **Tip:** 2:30 run sheet in docs/DEMO.md. 1) `tokenwatt sync --offline` (118 models, 124 offers). 2) `tokenwatt compare --model meta-llama/llama-3.1-70b-instruct --tokens-in 20M --tokens-out 5M --gpu "A100 SXM4" --tps 580` ($18 vs $38.47, 84 GB, 31.20 kWh). 3) `tokenwatt breakeven ... --gpus 4 --prompt-ratio 0.80 --tps 580` (53,432,099). 4) Streamlit at localhost:8501: step chart, 'Show the math', AI assistant tab. Fallback: offline sync + rules provider + docs/ui screenshots.
 
