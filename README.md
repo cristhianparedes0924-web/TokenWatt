@@ -280,7 +280,7 @@ make eval-rules
 ## 7. Course Deliverables & Documentation Index
 
 - **Primary 3D Deck & Notes:** [presentation-deck/dist/index.html](presentation-deck/dist/index.html) ([PDF](presentation-deck/TokenWatt-slides.pdf)) & [presentation-deck/SPEAKER-NOTES.md](presentation-deck/SPEAKER-NOTES.md)
-- **Presentation Script (who says what, 10 min + Q&A cheat sheet):** [docs/SCRIPT.md](docs/SCRIPT.md)
+- **Presentation Script (who says what, 10 min + Q&A cheat sheet):** [docs/SCRIPT.md](docs/SCRIPT.md), click-by-click Word version [docs/TokenWatt-Presenter-Script.docx](docs/TokenWatt-Presenter-Script.docx)
 - **Backup HTML/PDF Deck & Run-of-Show:** [docs/presentation.html](docs/presentation.html) ([PDF](docs/presentation.pdf)) & 10-minute run-of-show [docs/PRESENTATION.md](docs/PRESENTATION.md)
 - **Live Demo Run Sheet (2:30):** [docs/DEMO.md](docs/DEMO.md)
 - **Student Walkthrough:** [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)
