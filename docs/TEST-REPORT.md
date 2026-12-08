@@ -3,7 +3,7 @@
 **Date:** 2026-11-14 (Build Step 10 Final)  
 **Target Package:** `tokenwatt` (BUS216F Python II Team Project)  
 **Environment:** Linux, Python 3.12.3, pytest 9.2.0  
-**Test Suite Path**: `/home/cristhian/Documents/bus216f-team-project/tests/`
+**Test Suite Path**: `tests/` (verified 2026-12-07 on macOS Python 3.12.16, pytest 9.2.0: 226 passed)
 
 ---
 

@@ -112,6 +112,38 @@ function TitleSlide() {
   );
 }
 
+function ProblemSlide({ step }: { step: number }) {
+  return (
+    <div className="layer">
+      <Kicker>The real problem</Kicker>
+      <Headline text="Teams guess their LLM infrastructure" style={{ fontSize: 72 }} />
+      <R delay={0.7} className="sublead">
+        Open-weight models create a recurring spend, hardware sizing, and Scope 2 blind spot
+      </R>
+      <R show={step >= 1} delay={0.2} className="panel problem-strip">
+        <div className="ps-item">
+          <span className="ps-num c-amber">2.1×</span>
+          <span className="ps-txt">
+            <b>cost swing on Llama 70B</b>
+            <small>$18.00 API vs. $38.47/day on 4× A100 at 25M tok/day</small>
+          </span>
+        </div>
+        <div className="ps-div" />
+        <div className="ps-item">
+          <span className="ps-num c-green">85.4%</span>
+          <span className="ps-txt">
+            <b>electricity &amp; Scope 2 swing</b>
+            <small>93.60 vs. 13.65 kWh/day at 200M tok/day</small>
+          </span>
+        </div>
+      </R>
+      <R show={step >= 2} delay={0.25} style={{ position: "absolute", left: 0, right: 0, bottom: 54, textAlign: "center" }}>
+        <span className="pill cyan">At our volume, pay per token or rent GPUs — and at what carbon cost?</span>
+      </R>
+    </div>
+  );
+}
+
 function DilemmaSlide({ step }: { step: number }) {
   return (
     <div className="layer">
@@ -147,7 +179,7 @@ function VramSlide({ step }: { step: number }) {
 function DataSlide({ step }: { step: number }) {
   return (
     <div className="layer">
-      <Kicker>How it works</Kicker>
+      <Kicker>Approach &amp; design · How it works</Kicker>
       <Headline text="Real data in. Python math out." />
       <R show={step === 1} style={{ position: "absolute", left: 0, right: 0, bottom: 64, textAlign: "center" }}>
         <div style={{ display: "inline-flex", gap: 16, alignItems: "center" }}>
@@ -308,7 +340,7 @@ function QualitySlide({ step }: { step: number }) {
           <span className="c-muted">/{N.tests}</span>
         </div>
         <div style={{ font: "600 48px var(--display)", marginTop: 6 }}>tests passing</div>
-        <div className="c-muted" style={{ font: "500 30px var(--body)", marginTop: 10 }}>
+        <div className="c-muted" style={{ font: "500 30px/1.35 var(--body)", marginTop: 12, maxWidth: 740 }}>
           {N.testFiles} test files · {N.reviews} independent code reviews · every AI tool attributed
         </div>
       </R>
@@ -407,28 +439,84 @@ function MathSlide() {
   );
 }
 
-function LimitsSlide() {
+const CHALLENGES = [
+  {
+    num: "01",
+    h: "Infeasible GPUs looked cheap",
+    c: "c-red",
+    prob: "Early break-even quoted savings on a 48 GB GPU for an 84 GB model.",
+    learn: "Enforce hard VRAM feasibility before pricing any node.",
+  },
+  {
+    num: "02",
+    h: "Load mix & messy API data",
+    c: "c-amber",
+    prob: "Equal token weights over-sized clusters; malformed or expired offers leaked in.",
+    learn: "Model w_in = 0.10, snapshot offers cleanly, and tag provenance.",
+  },
+  {
+    num: "03",
+    h: "LLMs hallucinate math & prose",
+    c: "c-violet",
+    prob: "Small LLMs invented numbers; unseen review3 phrasing broke rules (0/10).",
+    learn: "Lock LLM to typed JSON, keep all math in Python, test blind.",
+  },
+  {
+    num: "04",
+    h: "CLI and dashboard drift",
+    c: "c-cyan",
+    prob: "Separate offer and benchmark helpers gave conflicting answers across views.",
+    learn: "One shared engine + offer selector, guarded by 226 tests.",
+  },
+];
+
+function ChallengesSlide({ step }: { step: number }) {
   return (
     <div className="layer">
-      <Kicker>Backup · Limits & next steps</Kicker>
-      <Headline text="What we know we don't know" />
+      <Kicker>Challenges &amp; learnings</Kicker>
+      <Headline text="What broke — and what we learned" style={{ fontSize: 70 }} />
+      <R delay={0.7} className="sublead">
+        Four real engineering issues surfaced across 3 independent code reviews &amp; 6 AI eval suites
+      </R>
+      <div className="challenge-grid">
+        {CHALLENGES.map((item, i) => (
+          <R key={item.num} show={step >= i} delay={0.18} className="panel challenge-card">
+            <div className={`num ${item.c}`}>{item.num}</div>
+            <h3>{item.h}</h3>
+            <p className="prob">{item.prob}</p>
+            <p className="learn">
+              <b>Learned: </b>
+              {item.learn}
+            </p>
+          </R>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NextSlide({ step }: { step: number }) {
+  return (
+    <div className="layer">
+      <Kicker>Limits &amp; future improvements</Kicker>
+      <Headline text="Known limits &amp; what comes next" style={{ fontSize: 72 }} />
       <div className="cols">
-        <R delay={0.5} className="panel">
+        <R delay={0.45} className="panel">
           <h4 className="c-amber">Known limits</h4>
           <ul>
-            <li>Prices are a {N.snapshotDate} snapshot; <span className="mono">tokenwatt sync</span> refreshes them live.</li>
-            <li>Some throughput numbers are benchmark proxies, and they are labelled as such.</li>
-            <li>Energy assumes the target utilization; CO2 uses EPA grid averages (Scope 2).</li>
-            <li>The 79 AI test cases are hand-written; some were seen while tuning.</li>
+            <li>Prices default to our {N.snapshotDate} snapshot; <span className="mono">tokenwatt sync</span> refreshes them live.</li>
+            <li>Some throughput numbers are benchmark proxies, explicitly labelled as such.</li>
+            <li>Energy assumes target utilization; CO2 uses EPA grid averages (Scope 2).</li>
+            <li>The 79 AI test cases are hand-written; 20 were used for dev tuning (59 held out).</li>
           </ul>
         </R>
-        <R delay={0.6} className="panel">
-          <h4 className="c-green">Next steps</h4>
+        <R show={step >= 1} delay={0.2} className="panel">
+          <h4 className="c-green">Future improvements</h4>
           <ul>
-            <li>Rank GPU offers by total daily cost, not hourly price.</li>
-            <li>Keep only offers that are rentable and verified right now.</li>
-            <li>Measure real throughput on rented GPUs to replace proxies.</li>
-            <li>Build a fresh, untouched test set for the AI assistant.</li>
+            <li>Rank GPU offers by total daily cost rather than hourly price alone.</li>
+            <li>Filter strictly to offers that are rentable and verified right now.</li>
+            <li>Measure real throughput on rented GPUs to replace proxy benchmarks.</li>
+            <li>Expand a fresh, untouched production test set for the AI assistant.</li>
           </ul>
         </R>
       </div>
@@ -454,17 +542,19 @@ export function Overlay({
     <AnimatePresence mode="wait">
       <motion.div key={id} className="layer" exit={{ opacity: 0, transition: { duration: 0.3 } }}>
         {id === "title" && <TitleSlide />}
+        {id === "problem" && <ProblemSlide step={step} />}
         {id === "dilemma" && <DilemmaSlide step={step} />}
-        {id === "vram" && <VramSlide step={step} />}
         {id === "data" && <DataSlide step={step} />}
+        {id === "vram" && <VramSlide step={step} />}
         {id === "breakeven" && <BreakEvenSlide step={step} volume={volume} setVolume={setVolume} />}
         {id === "esg" && <EsgSlide step={step} />}
         {id === "ai" && <AiSlide step={step} />}
         {id === "quality" && <QualitySlide step={step} />}
         {id === "demo" && <DemoSlide />}
+        {id === "challenges" && <ChallengesSlide step={step} />}
+        {id === "next" && <NextSlide step={step} />}
         {id === "takeaways" && <TakeawaysSlide step={step} />}
         {id === "math" && <MathSlide />}
-        {id === "limits" && <LimitsSlide />}
       </motion.div>
     </AnimatePresence>
   );

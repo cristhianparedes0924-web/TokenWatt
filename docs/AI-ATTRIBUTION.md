@@ -47,8 +47,8 @@ Every orchestrator prompt brief and verification artifact is preserved verbatim 
   - `docs/briefs/ideation-round1.md`, `ideation-round2.md`, `ideation-round3.md`
   - `docs/briefs/ideation-v2-round1.md`, `ideation-v2-round2.md`, `ideation-v2-round3.md`
   - Outputs archived across **26 files** in `docs/ideation/` (13 files) and `docs/ideation-v2/` (13 files).
-- **Build Briefs (11 files):**
-  - `docs/briefs/build-01-data.md`, `build-01-spec.md`, `build-02-fixes.md`, `build-03-engine.md`, `build-04-fixes.md`, `build-04-ui.md`, `build-05.md`, `build-06.md`, `build-07.md`, `build-08.md`, `build-09.md`
+- **Build Briefs (12 files):**
+  - `docs/briefs/build-01-data.md`, `build-01-spec.md`, `build-02-fixes.md`, `build-03-engine.md`, `build-04-fixes.md`, `build-04-ui.md`, `build-05.md`, `build-06.md`, `build-07.md`, `build-08.md`, `build-09.md`, `FINAL-SUBMISSION-BRIEF.md`
 - **Agent Logs (6 files):**
   - `docs/ai-log/agy8132.md`, `agy8132b.md`, `agy0924.md`, `agy0924b.md`, `sonnet.md`, `codex123.md`
 - **Independent Adversarial Reviews (3 files):**
@@ -63,7 +63,7 @@ Every orchestrator prompt brief and verification artifact is preserved verbatim 
 Before final submission, regenerate (or include custom exported `.jsonl` session transcripts via `--jsonl`):
 
 ```bash
-cd /home/cristhian/Documents/bus216f-team-project
+cd TokenWatt
 
 # Compile all briefs, agent logs, reviews, and discovered Claude session logs into docs/AI-TRANSCRIPT-APPENDIX.md
 .venv/bin/python scripts/export_ai_transcript.py
@@ -82,4 +82,16 @@ The exporter automatically redacts secret patterns (`AIza...`, `sk-...`, `Bearer
 Per BUS216F requirements (`Lec01` slides 16–17):
 - No code, formula, benchmark score, or chart is left opaque or "black-boxed."
 - Team members have documented plain-English explanations, mathematical formulas, SQL schemas, and likely oral exam Q&A defenses for every Python module in [docs/WALKTHROUGH.md](WALKTHROUGH.md).
-- Team members must review and replace the two course placeholders listed in [inputs/README-NEEDED.md](../inputs/README-NEEDED.md) (team names/emails on Slide 1 and Milestone 1 feedback bullets on Slide 6) prior to submitting on Canvas/Moodle.
+- All team member names (**Cristhian Paredes** and **Juliana Salcedo**) and 10-minute presentation materials are finalized across both decks and repository documentation.
+
+---
+
+## 6. Final submission pass (2026-12-07/08)
+
+To align all BUS216F deliverables with the professor's updated 2026-12-05 10-minute presentation instructions and prepare the final repository and uploadable submission bundle:
+
+| Role / Handle | Platform / Tool | Model | Scope & Changes | Verbatim Brief / Evidence |
+|---|---|---|---|---|
+| Orchestrator | Claude Code | Claude Opus 5.5 | Reviewed course/Moodle requirements, authored the final submission task specification, coordinated verification, and reviews/commits final deliverables | [docs/briefs/FINAL-SUBMISSION-BRIEF.md](briefs/FINAL-SUBMISSION-BRIEF.md) |
+| Orchestrator (script) | Claude Code | Claude Opus 5.5 | Wrote the spoken 10-minute presentation script and Q&A cheat sheet (`docs/SCRIPT.md`) and copied it into the deck's presenter notes (`presentation-deck/src/content.ts` `say` fields → `SPEAKER-NOTES.md`); re-verified the agent's work | [docs/ai-log/claude-opus-orchestrator.md](ai-log/claude-opus-orchestrator.md), [docs/ai-log/agy0924-final-run-output.md](ai-log/agy0924-final-run-output.md) |
+| Worker (`agy0924`) | Antigravity CLI | Gemini 4 Neon High | Restructured the 3D presentation deck (`presentation-deck/`) to 13 main slides + 1 Q&A math appendix for the 10-minute two-speaker format (added `Problem.tsx` and `Challenges.tsx` 3D stations/overlays, promoted `Limits & future improvements` to slide 12, updated `content.ts`, `layout.ts`, `World.tsx`, `Overlay.tsx`, `nav.ts`, `Presenter.tsx`, `styles.css`, `scripts/export-notes.mjs`, `README.md`, rebuilt `dist/index.html`, `SPEAKER-NOTES.md`, QA screenshots, and `TokenWatt-slides.pdf`); updated the backup HTML deck (`docs/presentation.html`, `docs/presentation.pdf`, `docs/PRESENTATION.md`); updated `README.md`, `docs/DEMO.md` (2:30 run sheet with verified CLI outputs), `docs/TEST-REPORT.md`, and `docs/BUILD-NOTES.md`; added pinned `requirements.txt`; removed the obsolete pre-submission checklist in `inputs/`; updated AI attribution, `docs/ai-log/agy0924.md`, and `docs/AI-TRANSCRIPT-APPENDIX.md`; ran full pytest/verify/demo/Streamlit/grep checks; built and independently tested the submission zip in `TokenWatt-submission/`; wrote `reports/FINAL-SUBMISSION-STATUS.md` | [docs/briefs/FINAL-SUBMISSION-BRIEF.md](briefs/FINAL-SUBMISSION-BRIEF.md), [docs/ai-log/agy0924.md](ai-log/agy0924.md), [reports/FINAL-SUBMISSION-STATUS.md](../reports/FINAL-SUBMISSION-STATUS.md) |

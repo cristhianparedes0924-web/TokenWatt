@@ -6,6 +6,7 @@ import { easing } from "maath";
 import { C } from "./common";
 import { STATIONS, shotFor } from "./layout";
 import { TitleStation } from "./stations/Title";
+import { ProblemStation } from "./stations/Problem";
 import { DilemmaStation } from "./stations/Dilemma";
 import { VramStation } from "./stations/Vram";
 import { DataStation } from "./stations/Data";
@@ -14,6 +15,7 @@ import { EsgStation } from "./stations/Esg";
 import { AiStation } from "./stations/Ai";
 import { QualityStation } from "./stations/Quality";
 import { DemoStation } from "./stations/Demo";
+import { ChallengesStation } from "./stations/Challenges";
 import { TakeawaysStation } from "./stations/Takeaways";
 import { BlankStation } from "./stations/Blank";
 
@@ -49,6 +51,7 @@ function CameraRig({ slide, step }: { slide: number; step: number }) {
 // Same order as SLIDES in content.ts.
 const STATION_COMPONENTS = [
   TitleStation,
+  ProblemStation,
   DilemmaStation,
   DataStation,
   VramStation,
@@ -57,8 +60,9 @@ const STATION_COMPONENTS = [
   AiStation,
   QualityStation,
   DemoStation,
-  TakeawaysStation,
+  ChallengesStation,
   BlankStation,
+  TakeawaysStation,
   BlankStation,
 ];
 

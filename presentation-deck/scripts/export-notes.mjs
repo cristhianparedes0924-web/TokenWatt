@@ -17,9 +17,10 @@ const words = (s) => s.replace(/\(→\)/g, "").split(/\s+/).filter(Boolean).leng
 const main = SLIDES.filter((s) => !s.appendix);
 const talkSec = main.filter((s) => s.id !== "demo").reduce((a, s) => a + (words(s.say) / WPM) * 60, 0);
 
+const DEMO_SEC = 150;
 let md = `# TokenWatt: speaker notes\n\n`;
 md += `Generated from \`src/content.ts\` by \`npm run notes\`. Press **→** wherever you see ▸.\n\n`;
-md += `Spoken script ≈ ${Math.round(talkSec)} s at ${WPM} words/min, plus the 90 s live demo ≈ ${Math.floor((talkSec + 90) / 60)}:${String(Math.round((talkSec + 90) % 60)).padStart(2, "0")} of 5:00.\n\n`;
+md += `Spoken script ≈ ${Math.round(talkSec)} s at ${WPM} words/min, plus the 2:30 live demo ≈ ${Math.floor((talkSec + DEMO_SEC) / 60)}:${String(Math.round((talkSec + DEMO_SEC) % 60)).padStart(2, "0")} of 10:00.\n\n`;
 if (MISSING.length) md += `> **Still to fill in:** ${MISSING.join("; ")}.\n\n`;
 md += `## Before you start\n\n`;
 md += `1. Open \`dist/index.html\` in Chrome or Edge, press **F** for fullscreen on the projector and **P** for the presenter view on your laptop.\n`;
@@ -33,4 +34,4 @@ for (const [i, s] of SLIDES.entries()) {
   if (s.tip) md += `> **Tip:** ${s.tip}\n\n`;
 }
 writeFileSync(new URL("../SPEAKER-NOTES.md", import.meta.url), md);
-console.log(`SPEAKER-NOTES.md written (${SLIDES.length} slides, spoken ≈ ${Math.round(talkSec)} s + 90 s demo)`);
+console.log(`SPEAKER-NOTES.md written (${SLIDES.length} slides, spoken ≈ ${Math.round(talkSec)} s + 2:30 demo)`);

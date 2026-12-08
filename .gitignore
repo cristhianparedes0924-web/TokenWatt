@@ -13,3 +13,4 @@ presentation-video/
 .claude/
 # keep the built presentation deck (single-file deliverable)
 !presentation-deck/dist/
+presentation-deck/qa/

@@ -74,10 +74,10 @@ export function Presenter() {
         )}
       </div>
       <aside>
-        <div className={`panel timer ${elapsed > 5 * 60 * 1000 ? "over" : ""}`}>
+        <div className={`panel timer ${elapsed > 10 * 60 * 1000 ? "over" : ""}`}>
           {fmt(elapsed)}
           <small>
-            of 5:00 ·{" "}
+            of 10:00 ·{" "}
             <a
               href="#"
               style={{ color: "inherit" }}

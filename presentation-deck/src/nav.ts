@@ -115,8 +115,11 @@ export function useDeck(opts: { onOpenPresenter?: () => void } = {}) {
         e.preventDefault();
         prev();
       } else if (k === "Home") goTo(0);
-      else if (k === "End") goTo(SLIDES.length - 1, SLIDES[SLIDES.length - 1].steps - 1);
+      else if (k === "End" || k === "m" || k === "M") goTo(SLIDES.length - 1, SLIDES[SLIDES.length - 1].steps - 1);
       else if (/^[0-9]$/.test(k)) goTo(k === "0" ? 9 : Number(k) - 1);
+      else if (k === "-") goTo(10);
+      else if (k === "=") goTo(11);
+      else if (k === "t" || k === "T") goTo(12);
       else if (k === "f" || k === "F") {
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         else document.documentElement.requestFullscreen().catch(() => {});

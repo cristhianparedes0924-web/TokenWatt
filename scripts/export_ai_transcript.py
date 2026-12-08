@@ -27,6 +27,7 @@ SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(Bearer\s+)[A-Za-z0-9._\-]{12,}"), r"\1[REDACTED_TOKEN]"),
     (re.compile(r"\bhf_[A-Za-z0-9]{16,}"), "[REDACTED_HF_TOKEN]"),
     (re.compile(r"\bgh[po]_[A-Za-z0-9]{16,}"), "[REDACTED_GH_TOKEN]"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
 )
 
 
@@ -44,7 +45,6 @@ def _discover_jsonl_candidates(repo_root: Path, extra_paths: Iterable[str]) -> l
     slug = "-" + str(repo_root.resolve()).lstrip("/").replace("/", "-")
     search_dirs = [
         Path.home() / ".claude" / "projects" / slug,
-        Path("/home/cristhian/.claude/projects") / slug,
     ]
     for d in search_dirs:
         if d.is_dir():
@@ -158,7 +158,22 @@ def _read_markdown_dir(directory: Path) -> list[tuple[str, str]]:
     return out
 
 
-def build_appendix(repo_root: Path, extra_jsonl: Iterable[str]) -> str:
+def _extract_existing_section5(out_path: Path) -> str | None:
+    """Preserve previously exported Section 5 session transcripts if JSONL files live on another host."""
+    if not out_path.is_file():
+        return None
+    text = out_path.read_text(encoding="utf-8", errors="replace")
+    marker = "## Section 5 · Raw Session JSONL Transcripts (Filtered & Redacted)"
+    idx = text.find(marker)
+    if idx == -1:
+        return None
+    body = text[idx + len(marker) :].strip()
+    if "### Session Log:" not in body:
+        return None
+    return redact_secrets(body)
+
+
+def build_appendix(repo_root: Path, extra_jsonl: Iterable[str], existing_section5: str | None = None) -> str:
     """Assemble the complete Markdown AI transcript appendix."""
     briefs = _read_markdown_dir(repo_root / "docs" / "briefs")
     logs = _read_markdown_dir(repo_root / "docs" / "ai-log")
@@ -171,11 +186,13 @@ def build_appendix(repo_root: Path, extra_jsonl: Iterable[str]) -> str:
     jsonl_files = _discover_jsonl_candidates(repo_root, extra_jsonl)
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    preserved_count = len(re.findall(r"^### Session Log:", existing_section5 or "", flags=re.MULTILINE)) if not jsonl_files else 0
+    total_jsonl_count = len(jsonl_files) + preserved_count
     lines: list[str] = [
         "# TokenWatt — BUS216F AI Prompt, Agent Log & Transcript Appendix",
         "",
         f"- **Generated:** `{generated_at}` by `scripts/export_ai_transcript.py`",
-        f"- **Repository:** `{repo_root.resolve()}`",
+        f"- **Repository:** `{repo_root.name}`",
         "- **Compliance Purpose:** Complete AI tool/model/prompt/transcript record per BUS216F `Lec01` academic integrity policy.",
         "",
         "## Inventory Summary",
@@ -184,7 +201,7 @@ def build_appendix(repo_root: Path, extra_jsonl: Iterable[str]) -> str:
         f"- **Agent Work Logs (`docs/ai-log/*.md`):** {len(logs)} files",
         f"- **Independent Code Reviews (`docs/REVIEW-*.md`):** {len(reviews)} files",
         f"- **Ideation Artifacts (`docs/ideation/` + `docs/ideation-v2/`):** {len(ideation_v1) + len(ideation_v2)} files (indexed below)",
-        f"- **Parsed JSONL Session Transcripts:** {len(jsonl_files)} file(s)",
+        f"- **Parsed JSONL Session Transcripts:** {total_jsonl_count} file(s)",
         "",
         "---",
         "",
@@ -211,7 +228,9 @@ def build_appendix(repo_root: Path, extra_jsonl: Iterable[str]) -> str:
         lines.extend([f"### `{name}`", "", content, "", "---", ""])
 
     lines.extend(["## Section 5 · Raw Session JSONL Transcripts (Filtered & Redacted)", ""])
-    if not jsonl_files:
+    if not jsonl_files and existing_section5:
+        lines.append(existing_section5)
+    elif not jsonl_files:
         lines.append(
             "_No local `.jsonl` session files discovered on this machine (pass `--jsonl <path>` if stored outside standard `~/.claude/projects/` paths). All prompts and agent logs above remain complete._"
         )
@@ -259,7 +278,8 @@ def main(argv: list[str] | None = None) -> int:
         out_path = repo_root / out_path
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    markdown = build_appendix(repo_root, args.jsonl)
+    existing_section5 = _extract_existing_section5(out_path)
+    markdown = build_appendix(repo_root, args.jsonl, existing_section5=existing_section5)
     out_path.write_text(markdown, encoding="utf-8")
     print(f"Wrote {out_path} ({out_path.stat().st_size:,} bytes)")
     return 0

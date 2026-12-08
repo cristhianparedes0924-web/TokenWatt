@@ -2,19 +2,19 @@
 // team names, Milestone 1 feedback, the numbers on the slides and the speaker notes.
 // After editing, run `npm run build` (rebuilds dist/index.html) and `npm run notes` (rebuilds SPEAKER-NOTES.md).
 
-// Team names, shown under the title. Leave empty to hide the line.
-// Example: ["Ana Pérez", "Ben Li", "Chris Paredes"]
-export const TEAM: string[] = [];
+// Team names, shown under the title.
+export const TEAM: string[] = ["Cristhian Paredes", "Juliana Salcedo"];
 
 // Who presents each part. Shown in the presenter view and SPEAKER-NOTES.md.
-export const SPEAKERS = { s1: "Speaker 1", s2: "Speaker 2", s3: "Speaker 3" };
+export const SPEAKERS = {
+  cristhian: "Cristhian Paredes",
+  juliana: "Juliana Salcedo",
+} as const;
 
-// The instructor's Milestone 1 comments and what you changed. Shown on the "Engineering quality" slide
-// as an extra reveal step. Leave empty to hide that step. Keep each line short.
-// Example: { said: "Show where prices come from", did: "Every number is tagged verified / proxy / assumption" }
+// Optional instructor Milestone 1 comments. Leave empty to hide that reveal step.
 export const M1_FEEDBACK: { said: string; did: string }[] = [];
 
-export const COURSE = "BUS216F · Python & Applications to Business Analytics II";
+export const COURSE = "BUS216F · Python & Applications to Business Analytics II · Brandeis IBS";
 
 // Numbers come from the README "verified outputs", docs/PRESENTATION.md and docs/eval/SUMMARY.md,
 // re-checked against the CLI on 2026-11-21.
@@ -84,99 +84,124 @@ export type SlideDef = {
   speaker: string;
   say: string; // what to say; (→) marks where to press next
   tip?: string; // presenter-only hint, never shown to the audience
-  appendix?: boolean; // Q&A backup, after "Thank you"
+  appendix?: boolean; // Q&A backup, after "Takeaways"
 };
 
-const names = TEAM.length ? TEAM.join(", ") : "[your names]";
+const names = TEAM.join(" and ");
 
 export const SLIDES: SlideDef[] = [
   {
     id: "title",
     title: "TokenWatt",
     steps: 1,
-    time: "0:00–0:15",
-    speaker: SPEAKERS.s1,
-    say: `Hi, we're ${names}. Every company deploying AI faces one question: keep paying an API per token, or rent GPUs and run the model yourself? Most teams guess. TokenWatt measures it, including electricity and carbon.`,
+    time: "0:00–0:30",
+    speaker: SPEAKERS.cristhian,
+    say: "Good morning. I'm Cristhian Paredes, and this is Juliana Salcedo. Our project is TokenWatt. Here's the question it answers: if your company runs an AI model like Llama, should you keep paying an API for every token, or rent your own GPUs and run the model yourself? Today, most teams guess. TokenWatt replaces the guess with numbers: the cost, the hardware you need, and the carbon footprint.",
+  },
+  {
+    id: "problem",
+    title: "The real problem",
+    steps: 3,
+    time: "0:30–1:30",
+    speaker: SPEAKERS.cristhian,
+    say: "So who actually has this problem? Three people in any company that deploys an open model. The CTO or the FinOps team, who pay the inference bill every month. The engineering lead, who has to pick hardware that can hold the model. And the sustainability team, who now have to report the electricity and the Scope 2 emissions. (→) And guessing is expensive. With Llama 3.1 70B at 25 million tokens a day, picking the wrong option more than doubles the bill: $38.47 a day instead of $18. At 200 million tokens a day, the hardware choice alone changes electricity use by 85%. (→) So our problem fits in one question: at our daily volume, do we pay per token or rent GPUs, and what does each choice really cost in money, memory and carbon?",
+    tip: "Supported by docs/SPEC.md §1, docs/DATA.md, and docs/ideation-v2/round3-agy8132b.md. All numbers come directly from the TokenWatt engine.",
   },
   {
     id: "dilemma",
     title: "The dilemma",
     steps: 3,
-    time: "0:15–0:35",
-    speaker: SPEAKERS.s1,
-    say: "There are two ways to run an open model like Llama. (→) An API is pay-as-you-go: the cost grows in a straight line. (→) Renting GPUs is paid by the hour, in whole servers: the cost jumps in steps. Which one is cheaper depends on three things: memory, GPU load and energy.",
+    time: "1:30–2:10",
+    speaker: SPEAKERS.cristhian,
+    say: "Here's why it's hard. There are two ways to run an open model. (→) An API is pay-as-you-go: no fixed cost, and the bill grows in a straight line with your traffic. (→) Renting GPUs is billed by the hour, for whole servers, so the cost moves in steps: every time you outgrow a server, you pay for a whole new one. Which one is cheaper depends on three physical rules: memory, GPU load and energy. TokenWatt checks all three.",
   },
   {
     id: "data",
-    title: "How it works",
+    title: "Approach & design",
     steps: 3,
-    time: "0:35–1:00",
-    speaker: SPEAKERS.s1,
-    say: "Here's how we built it. Real data: 118 OpenRouter models, 124 Vast.ai GPU offers, 21 GPU specs, 12 published benchmarks and 7 EPA power grids, all stored in SQLite, live or offline. (→) A pure-Python engine does the sizing, cost and carbon math, and tags every number as verified, proxy or user assumption. (→) Two views share that engine: a command line and a Streamlit dashboard. That's MVC.",
-    tip: `Prices are a snapshot from ${N.snapshotDate}; \`tokenwatt sync\` refreshes them live.`,
+    time: "2:10–3:10",
+    speaker: SPEAKERS.cristhian,
+    say: "Our approach has three layers. First, real data. We pull 118 models and their prices from the OpenRouter API, and 124 GPU rental offers from Vast.ai. We add 21 GPU spec sheets, 12 published speed benchmarks and 7 EPA power grids. Everything is stored in a SQLite database, so it also runs offline. (→) Second, a pure-Python engine does the sizing, cost and carbon math. Every speed number is tagged as verified, as a proxy, or as a user assumption, so you always know how much to trust it. (→) Third, two interfaces on top of that same engine: an argparse command line and a Streamlit dashboard. That's the model-view-controller design from class: one engine, two views, the same answers.",
+    tip: `Prices are a snapshot from ${N.snapshotDate}; \`tokenwatt sync\` refreshes them live, and \`tokenwatt sync --offline\` makes demos 100% reproducible.`,
   },
   {
     id: "vram",
     title: "Rule 1: memory",
     steps: 3,
-    time: "1:00–1:20",
-    speaker: SPEAKERS.s2,
-    say: "Rule 1: the model has to fit. Llama 3.1 70B at INT8 is 70 billion parameters at one byte each, plus 20% for the cache: 84 GB. (→) A cheap 48 GB GPU isn't cheap, it's impossible: 36 GB short. TokenWatt rejects it instead of showing fake savings. (→) A 4× A100 node has 160 GB, so it fits.",
-    tip: "If asked: the 48 GB RTX 4090 is a modified card listed on Vast.ai; a stock 4090 has 24 GB, so it's even further off.",
+    time: "3:10–3:45",
+    speaker: SPEAKERS.cristhian,
+    say: "Rule 1: the model has to fit. Llama 70B at 8-bit precision is 70 billion parameters at one byte each, plus 20% headroom for the cache. That's 84 GB of GPU memory. (→) So this cheap 48 GB GPU isn't a bargain, it's impossible: it's 36 GB short. TokenWatt rejects it instead of showing fake savings. (→) A server with four A100s has 160 GB, so the model fits.",
+    tip: "If asked: the 48 GB RTX 4090 is a modified card listed on Vast.ai; a stock 4090 has 24 GB, so it is even further short.",
   },
   {
     id: "breakeven",
     title: "Rule 2: load & cost",
     steps: 4,
-    time: "1:20–1:55",
-    speaker: SPEAKERS.s2,
-    say: "Rule 2: GPU load. Reading a prompt is about ten times lighter for a GPU than writing the answer, so prompt tokens count at 0.10. For Llama 70B at $0.72 per million tokens: at 25 million tokens a day the API costs $18, one 4× A100 node $38.47. (→) They cross at 53.4 million tokens a day. (→) At 100 million we need a second node and the API wins again: that's the step function. (→) At 200 million, three nodes cost $115 a day against $144 for the API.",
-    tip: "The slider is live: drag it to answer 'what about X tokens a day?'.",
+    time: "3:45–4:30",
+    speaker: SPEAKERS.cristhian,
+    say: "Rule 2: GPU load. Reading a prompt takes a GPU about a tenth of the work of writing an answer, so we weight prompt tokens at 0.1. At 25 million tokens a day, the API costs $18 and one four-A100 server costs $38.47. The API wins. (→) The two lines cross at 53.4 million tokens a day. (→) But at 100 million we need a second server, and the API wins again. That's the step function. (→) At 200 million, three servers cost $115 a day against $144 for the API: about $860 a month saved.",
+    tip: "The slider is live: drag it during Q&A to answer 'what about X tokens a day?'.",
   },
   {
     id: "esg",
     title: "Rule 3: energy",
     steps: 2,
-    time: "1:55–2:20",
-    speaker: SPEAKERS.s2,
-    say: "Rule 3: energy. At 200 million tokens a day, three A100 nodes, twelve GPUs, burn 93.6 kWh a day. (→) One node with two H100 NVL cards does the same work on 13.65 kWh: 85% less energy and Scope 2 CO2, and it's still cheaper than the API, $121.65 against $144.",
-    tip: "H100 throughput comes from an MLPerf benchmark (a proxy, tagged as such). Grid factors are EPA eGRID; data-centre PUE 1.25.",
+    time: "4:30–5:00",
+    speaker: SPEAKERS.cristhian,
+    say: "Rule 3: energy. At that same 200 million tokens a day, three A100 servers, twelve GPUs, use 93.6 kilowatt-hours a day. (→) One server with two H100 cards does the same work on 13.65: 85% less electricity and carbon, and it's still cheaper than the API, $121.65 against $144. The cheapest choice and the greenest choice can be the same one. Juliana will now show you the AI assistant and the product, live.",
+    tip: "H100 throughput comes from an MLPerf v4.0 benchmark (labelled as a proxy). Grid factors are EPA eGRID2022; PUE 1.25.",
   },
   {
     id: "ai",
     title: "AI assistant",
     steps: 4,
-    time: "2:20–2:45",
-    speaker: SPEAKERS.s3,
-    say: "Managers describe workloads in plain English, but LLMs are bad at arithmetic. So our rule is strict: (→) the LLM only turns the sentence into typed JSON, (→) and Python computes every number. (→) On 79 hand-written test cases, our rules engine gets 86.1% right and a small local model, Qwen 2.5 3B, gets 83.5%.",
-    tip: "The LLM score includes a 2.5% fallback to the rules engine. Don't call the test sets 'blind': some were seen during development.",
+    time: "5:00–5:40",
+    speaker: SPEAKERS.juliana,
+    say: "Thanks, Cristhian. Managers don't think in tokens. They say things like \"20 requests a minute over a 12-hour shift.\" So we built an AI sizing assistant. But language models are bad at arithmetic, so we set a strict rule. (→) The AI only reads the sentence and turns it into structured JSON. (→) Python does every calculation. (→) We tested it on 79 hand-written cases. Our rules-based parser gets 86.1% right, and a small local model, Qwen 2.5 with 3 billion parameters, gets 83.5%.",
+    tip: "Only workloads.json (20 cases) was used for tuning; 59 cases across 5 suites stayed held out/blind. Local LLM score includes 2.5% (2/79) logged fallback to rules.",
   },
   {
     id: "quality",
     title: "Quality",
     steps: M1_FEEDBACK.length ? 2 : 1,
-    time: "2:45–3:00",
-    speaker: SPEAKERS.s3,
-    say: M1_FEEDBACK.length
-      ? "All 226 automated tests pass, across 16 test files, plus three independent code reviews. (→) After Milestone 1 we got this feedback, and here is what we changed. Every AI tool we used is attributed in our AI-attribution document."
-      : "All 226 automated tests pass, across 16 test files, plus three independent code reviews. Every AI tool we used is attributed in our AI-attribution document.",
+    time: "5:40–6:00",
+    speaker: SPEAKERS.juliana,
+    say: "To trust the numbers, we test them. All 226 automated tests pass, across 16 test files: the memory math, the break-even, the carbon, the AI parsing and the dashboard. The code went through three independent reviews, and every AI tool we used is credited in our documentation.",
   },
   {
     id: "demo",
     title: "Live demo",
     steps: 1,
-    time: "3:00–4:30",
-    speaker: `${SPEAKERS.s1} & ${SPEAKERS.s2}`,
-    say: "Let's see it live.",
-    tip: "Terminal: `tokenwatt compare --model meta-llama/llama-3.1-70b-instruct --tokens-in 20M --tokens-out 5M --gpu \"A100 SXM4\" --tps 580` ($18 vs $38.47, 84 GB, 31.2 kWh). Then `tokenwatt breakeven ... --gpus 4 --prompt-ratio 0.80 --tps 580` (53,432,099). Streamlit at localhost:8501: break-even chart, 'Show the math', AI assistant tab. Backup: docs/DEMO.md and the docs/ui screenshots.",
+    time: "6:00–8:30",
+    speaker: SPEAKERS.juliana,
+    say: "Now let's see it live. Load the data (sync --offline), compare at 25M tokens a day ($18 vs $38.47, 84 GB, 31.2 kWh), break-even (53,432,099), the dashboard chart and 'Show the math', then the AI assistant (12.96M / 2.59M, utilization assumed 50%). Full narration in docs/SCRIPT.md.",
+    tip: "2:30 run sheet in docs/DEMO.md. 1) `tokenwatt sync --offline` (118 models, 124 offers). 2) `tokenwatt compare --model meta-llama/llama-3.1-70b-instruct --tokens-in 20M --tokens-out 5M --gpu \"A100 SXM4\" --tps 580` ($18 vs $38.47, 84 GB, 31.20 kWh). 3) `tokenwatt breakeven ... --gpus 4 --prompt-ratio 0.80 --tps 580` (53,432,099). 4) Streamlit at localhost:8501: step chart, 'Show the math', AI assistant tab. Fallback: offline sync + rules provider + docs/ui screenshots.",
+  },
+  {
+    id: "challenges",
+    title: "Challenges & what we learned",
+    steps: 4,
+    time: "8:30–9:15",
+    speaker: SPEAKERS.juliana,
+    say: "Here's what was hard, and what we learned. One: our first version showed savings on GPUs that couldn't even hold the model. Lesson: check that it fits before you price it. (→) Two: real API data is messy, with bad prices and expired offers, and at first we counted prompt and answer tokens as the same work. Lesson: clean the data, weight the load, and label where every number comes from. (→) Three: on new test sentences written by a reviewer, our first parser got zero out of ten. Lesson: the AI only extracts, Python computes, and you test on data you didn't tune on. (→) Four: the command line and the dashboard started giving different answers. Lesson: one shared engine, protected by tests.",
+    tip: "Traceable sources: (1) docs/REVIEW-1.md #3, docs/BUILD-NOTES.md; (2) docs/SPEC.md, docs/REVIEW-1.md #1/#4/#5, docs/REVIEW-2.md #8; (3) docs/REVIEW-2.md #3/#4, docs/REVIEW-3.md #1, docs/eval/SUMMARY.md; (4) docs/REVIEW-1.md #1/#9, docs/REVIEW-2.md #5/#8, docs/TEST-REPORT.md.",
+  },
+  {
+    id: "next",
+    title: "Limits & future improvements",
+    steps: 2,
+    time: "9:15–9:40",
+    speaker: SPEAKERS.juliana,
+    say: "We also want to be clear about the limits. Prices are a November snapshot unless you refresh them, some speed numbers are benchmark proxies, and our AI test cases are hand-written. (→) Next, we would rank offers by total daily cost, keep only GPUs you can rent right now, measure real speeds on rented GPUs, and build a fresh test set for the assistant.",
+    tip: "Covers the 'future improvements' grading criterion directly.",
   },
   {
     id: "takeaways",
     title: "Takeaways",
     steps: 4,
-    time: "4:30–5:00",
-    speaker: SPEAKERS.s3,
-    say: "Three takeaways. One: don't guess the ROI. For a 70B model, below about 53 million tokens a day the API wins; above it, renting saves money. (→) Two: choose hardware per watt, and the CFO and the ESG team both win. (→) Three: let the LLM read and Python compute. (→) Thank you. Questions?",
+    time: "9:40–10:00",
+    speaker: SPEAKERS.juliana,
+    say: "Three takeaways. One: don't guess, measure the break-even. For a 70B model, it's about 53 million tokens a day. (→) Two: choose hardware per watt; the CFO and the ESG team both win. (→) Three: let the AI read, and let Python compute. (→) Thank you. We're happy to take your questions.",
   },
   {
     id: "math",
@@ -184,16 +209,7 @@ export const SLIDES: SlideDef[] = [
     steps: 1,
     time: "Q&A",
     speaker: "Anyone",
-    say: "Backup for questions about how a number is computed. Every formula here is in docs/SPEC.md and shown in the dashboard's 'Show the math'.",
-    appendix: true,
-  },
-  {
-    id: "limits",
-    title: "Backup: limits & next steps",
-    steps: 1,
-    time: "Q&A",
-    speaker: "Anyone",
-    say: "Backup for 'what are the limitations?' or 'what would you do next?'.",
+    say: "Backup for Q&A on how any figure is computed. Every formula here is documented in docs/SPEC.md and exposed inside the dashboard's 'Show the math' expander.",
     appendix: true,
   },
 ];
@@ -204,6 +220,4 @@ export const TOTAL_STEPS = SLIDES.filter((s) => !s.appendix).reduce((a, s) => a 
 /** Things the presenter still has to fill in (shown only in the presenter view). */
 export const MISSING: string[] = [
   ...(TEAM.length ? [] : ["Team names (TEAM in src/content.ts)"]),
-  ...(M1_FEEDBACK.length ? [] : ["Milestone 1 feedback (M1_FEEDBACK in src/content.ts)"]),
-  ...(Object.values(SPEAKERS).some((s) => /^Speaker \d$/.test(s)) ? ["Who presents each part (SPEAKERS in src/content.ts)"] : []),
 ];

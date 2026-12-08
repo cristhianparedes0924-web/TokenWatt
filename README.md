@@ -3,7 +3,8 @@
 Capacity planning, FinOps, and sustainability analysis for open-weight Large Language Models (LLMs).
 Evaluates the trade-offs between commercial per-token APIs (OpenRouter) and dedicated cloud GPU rentals (Vast.ai).
 
-Developed for **BUS216F Python & Applications to Business Analytics II** (Brandeis International Business School).
+- **Team:** Cristhian Paredes · Juliana Salcedo
+- **Course:** BUS216F, Brandeis IBS, Fall 2026 (Python & Applications to Business Analytics II)
 
 ---
 
@@ -12,8 +13,8 @@ Developed for **BUS216F Python & Applications to Business Analytics II** (Brande
 Requires Python 3.12+.
 
 ```bash
-# Enter the repository
-cd /home/cristhian/Documents/bus216f-team-project
+# Clone and enter the repository
+git clone https://github.com/cristhianparedes0924-web/TokenWatt.git && cd TokenWatt
 
 # Create and activate virtual environment
 python3.12 -m venv .venv
@@ -21,6 +22,12 @@ source .venv/bin/activate
 
 # Install package in editable mode with Streamlit UI and dev/test dependencies
 pip install -e ".[app,dev]"
+```
+
+You can also install the pinned runtime dependencies from `requirements.txt` directly:
+```bash
+pip install -r requirements.txt
+pip install -e .
 ```
 
 Or use the `Makefile` shortcut:
@@ -203,8 +210,8 @@ Volume (tokens/day)   API Cost/day   T_eq/day        Nodes Needed   Self-Host Co
 
 Run the full **226-test** `pytest` suite (`tests/` across 16 modules):
 ```bash
-.venv/bin/pytest -q tests
-# Expected: 226 passed in ~6.1s
+.venv/bin/python -m pytest -q
+# Verified: 226 passed
 ```
 
 ### `Makefile` Targets
@@ -255,10 +262,27 @@ make eval-rules
 
 ---
 
-## 6. Course Deliverables & Documentation Index
+## 6. Presenting (10-Minute Talk + Live Demo)
 
-- **Presentation Deck & Script:** [docs/presentation.html](docs/presentation.html) ([PDF](docs/presentation.pdf)) & 5-minute speaker script [docs/PRESENTATION.md](docs/PRESENTATION.md)
-- **Live Demo Script:** [docs/DEMO.md](docs/DEMO.md)
+- **Primary 3D Deck:** Open [presentation-deck/dist/index.html](presentation-deck/dist/index.html) in Chrome, Brave, or Edge (self-contained offline bundle; static export at [presentation-deck/TokenWatt-slides.pdf](presentation-deck/TokenWatt-slides.pdf)).
+  - Press **`F`** for fullscreen on the projector and **`P`** for the synchronized presenter view (script, tips, 10:00 timer, slide list) on your laptop.
+  - Keys: `→` / `Space` next, `←` back, `1`–`9` & `0` slides 1–10, `-` slide 11, `=` slide 12, `T` slide 13, `End` / `M` Q&A math backup, `B` black screen.
+- **Backup Deck:** [docs/presentation.pdf](docs/presentation.pdf) (generated from [docs/presentation.html](docs/presentation.html)).
+- **Live Demo Prep (`6:00–8:30`, see [docs/DEMO.md](docs/DEMO.md)):**
+  ```bash
+  make setup
+  .venv/bin/tokenwatt sync --offline
+  make app
+  ```
+
+---
+
+## 7. Course Deliverables & Documentation Index
+
+- **Primary 3D Deck & Notes:** [presentation-deck/dist/index.html](presentation-deck/dist/index.html) ([PDF](presentation-deck/TokenWatt-slides.pdf)) & [presentation-deck/SPEAKER-NOTES.md](presentation-deck/SPEAKER-NOTES.md)
+- **Presentation Script (who says what, 10 min + Q&A cheat sheet):** [docs/SCRIPT.md](docs/SCRIPT.md)
+- **Backup HTML/PDF Deck & Run-of-Show:** [docs/presentation.html](docs/presentation.html) ([PDF](docs/presentation.pdf)) & 10-minute run-of-show [docs/PRESENTATION.md](docs/PRESENTATION.md)
+- **Live Demo Run Sheet (2:30):** [docs/DEMO.md](docs/DEMO.md)
 - **Student Walkthrough:** [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)
 - **Test & Audit Report (226 Tests):** [docs/TEST-REPORT.md](docs/TEST-REPORT.md)
 - **AI Evaluation Summary (79 Cases / 6 Benchmarks):** [docs/eval/SUMMARY.md](docs/eval/SUMMARY.md)

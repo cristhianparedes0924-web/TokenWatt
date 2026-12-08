@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TokenWatt — BUS216F Final Presentation</title>
+  <title>TokenWatt — BUS216F Final Presentation (Backup Deck)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -25,6 +25,8 @@
       --rose-soft: #ffe4e6;
       --blue: #1d4ed8;
       --blue-soft: #dbeafe;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
       --sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -45,7 +47,6 @@
       overflow: hidden;
     }
 
-    /* Viewport stage for interactive screen presentation */
     .viewport {
       width: 100vw;
       height: 100vh;
@@ -94,7 +95,6 @@
       background: linear-gradient(90deg, var(--teal) 0%, #0ea5e9 60%, #1e293b 100%);
     }
 
-    /* Title slide special theme */
     .slide--hero {
       background: linear-gradient(135deg, #0f172a 0%, #132a3e 55%, #0f4c5c 100%);
       color: #f8fafc;
@@ -190,12 +190,11 @@
       border-top-color: rgba(148, 163, 184, 0.25);
     }
 
-    /* Typography & helpers */
     .lead {
       font-size: 21px;
       line-height: 1.4;
       color: #cbd5e1;
-      max-width: 900px;
+      max-width: 920px;
       margin-top: 14px;
       font-weight: 400;
     }
@@ -218,8 +217,8 @@
     .pill--amber { background: var(--amber-soft); color: var(--amber); }
     .pill--rose { background: var(--rose-soft); color: var(--rose); }
     .pill--blue { background: var(--blue-soft); color: var(--blue); }
+    .pill--violet { background: var(--violet-soft); color: var(--violet); }
 
-    /* Grids & Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -247,12 +246,6 @@
       gap: 18px;
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -263,17 +256,12 @@
       flex-direction: column;
     }
 
-    .card--accent {
-      border-top: 4px solid var(--teal);
-    }
-
-    .card--amber {
-      border-top: 4px solid #d97706;
-    }
-
-    .card--navy {
-      border-top: 4px solid var(--navy);
-    }
+    .card--accent { border-top: 4px solid var(--teal); }
+    .card--amber { border-top: 4px solid #d97706; }
+    .card--navy { border-top: 4px solid var(--navy); }
+    .card--rose { border-top: 4px solid var(--rose); }
+    .card--violet { border-top: 4px solid var(--violet); }
+    .card--blue { border-top: 4px solid var(--blue); }
 
     .card--soft {
       background: var(--surface-alt);
@@ -286,13 +274,6 @@
       border-left: 5px solid var(--teal);
       border-radius: 10px;
       padding: 13px 18px;
-    }
-
-    .card--placeholder {
-      background: #fffbeb;
-      border: 1.5px dashed #d97706;
-      border-radius: 10px;
-      padding: 14px 18px;
     }
 
     .hero-stats {
@@ -326,12 +307,12 @@
     .hero-team-box {
       margin-top: 26px;
       background: rgba(15, 23, 42, 0.55);
-      border: 1.5px dashed #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.45);
       border-radius: 10px;
-      padding: 14px 20px;
-      font-size: 14px;
+      padding: 16px 22px;
+      font-size: 15px;
       color: #e2e8f0;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .metric-big {
@@ -352,7 +333,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     ul.clean li {
@@ -369,7 +350,6 @@
       font-size: 14px;
     }
 
-    /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -393,9 +373,7 @@
       letter-spacing: 0.02em;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tr:last-child td { border-bottom: none; }
 
     tr.row-highlight td {
       background: #f0fdfa;
@@ -427,7 +405,6 @@
       font-size: 11.2px;
     }
 
-    /* Screenshots */
     .shot-frame {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -461,7 +438,6 @@
       gap: 8px;
     }
 
-    /* Architecture pipeline */
     .pipeline {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -480,9 +456,7 @@
       gap: 8px;
     }
 
-    .pipe-step--dark {
-      border-top-color: #1e293b;
-    }
+    .pipe-step--dark { border-top-color: #1e293b; }
 
     .pipe-num {
       font-size: 11px;
@@ -496,16 +470,25 @@
       background: #0f172a;
       color: #e2e8f0;
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 12px 16px;
       font-family: var(--mono);
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow: hidden;
     }
 
     .code-strip .prompt { color: #5eead4; }
 
-    /* Interactive HUD (hidden when printing) */
+    .learn-line {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .learn-line strong { color: var(--teal-dark); }
+
     .hud {
       position: fixed;
       bottom: 14px;
@@ -535,11 +518,8 @@
       font-weight: 600;
     }
 
-    .hud button:hover {
-      background: rgba(94, 234, 212, 0.3);
-    }
+    .hud button:hover { background: rgba(94, 234, 212, 0.3); }
 
-    /* Print & PDF Export CSS */
     @page {
       size: 1280px 720px;
       margin: 0;
@@ -584,9 +564,7 @@
         break-after: auto !important;
       }
 
-      .hud {
-        display: none !important;
-      }
+      .hud { display: none !important; }
     }
   </style>
 </head>
@@ -594,24 +572,24 @@
   <div class="viewport">
     <main class="deck" id="deck">
 
-      <!-- SLIDE 1: TITLE & PROBLEM HOOK -->
+      <!-- SLIDE 1: TITLE -->
       <section class="slide slide--hero active" data-slide="1">
         <div>
-          <div class="kicker">BUS216F · Brandeis International Business School · Final Project</div>
+          <div class="kicker">BUS216F · Brandeis International Business School · Fall 2026</div>
           <h1>TokenWatt</h1>
           <p class="lead">
             <strong>AI Token FinOps, GPU Break-Even Sizing &amp; Scope 2 Carbon Planner</strong><br />
-            Replacing guesswork in LLM infrastructure decisions with real marketplace pricing, compute physics, and hallucination-proof local AI parsing.
+            Rent the GPU, or pay per token? Replacing guesswork in open-weight LLM deployments with real marketplace pricing, compute physics, and hallucination-proof local AI parsing.
           </p>
 
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="num">118 + 124</div>
-              <div class="lbl">Live OpenRouter API models &amp; Vast.ai spot GPU offers synced to SQLite</div>
+              <div class="lbl">OpenRouter API models &amp; Vast.ai spot GPU offers synced to SQLite</div>
             </div>
             <div class="hero-stat">
               <div class="num">53.4M / day</div>
-              <div class="lbl">Analytical 1-node break-even for Llama 3.1 70B on 4x A100 SXM4 ($1.60/hr)</div>
+              <div class="lbl">Analytical 1-node break-even for Llama 3.1 70B on 4× A100 SXM4 ($1.60/hr)</div>
             </div>
             <div class="hero-stat">
               <div class="num">86.1% / 83.5%</div>
@@ -624,51 +602,123 @@
           </div>
 
           <div class="hero-team-box">
-            <strong>Team Members:</strong> <span class="mono">[Team Members: Name 1 (email), Name 2 (email), Name 3 (email) — see inputs/README-NEEDED.md]</span><br />
+            <strong>Team:</strong> Cristhian Paredes · Juliana Salcedo<br />
             <strong>Deliverable Scope:</strong> Python CLI (<span class="mono">tokenwatt</span>) · Interactive Streamlit Dashboard · Local Qwen2.5-3B Assistant · Full BUS216F AI Attribution &amp; Transcript Appendix
           </div>
         </div>
 
         <footer class="slide-footer">
           <span>TokenWatt · Offline-Reproducible FinOps &amp; Sustainability Tool</span>
-          <span>Slide 1 / 7 · Press → or Space</span>
+          <span>Slide 1 / 11 · Press → or Space</span>
         </footer>
       </section>
 
-      <!-- SLIDE 2: THE FINOPS & SUSTAINABILITY DILEMMA -->
+      <!-- SLIDE 2: THE REAL PROBLEM -->
       <section class="slide" data-slide="2">
         <header class="slide-header">
           <div>
-            <div class="kicker">01 · Business &amp; Policy Problem</div>
+            <div class="kicker">01 · Problem Definition &amp; Motivation</div>
+            <h2>The Real Problem: Teams Guess Their LLM Infrastructure</h2>
+          </div>
+          <div class="header-tag">Who Has This Problem &amp; Why Now</div>
+        </header>
+
+        <div class="slide-body" style="gap: 16px;">
+          <div class="grid-3">
+            <article class="card card--amber">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>CTO &amp; FinOps Teams</h3>
+                <span class="pill pill--amber">Spend Blind Spot</span>
+              </div>
+              <p>
+                LLM inference is a recurring operating cost. Teams choose between metered per-token APIs (OpenRouter) and dedicated cloud GPU rentals (Vast.ai) mostly by intuition instead of break-even math.
+              </p>
+              <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Engine Swing:</strong> At 25M tok/day on Llama 3.1 70B, renting 4× A100 costs <strong>$38.47/day</strong> vs. <strong>$18.00/day</strong> on API (<strong>2.1×</strong> cost swing).
+                </p>
+              </div>
+            </article>
+
+            <article class="card card--blue">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>Engineering &amp; AI Platform Leads</h3>
+                <span class="pill pill--blue">Sizing Blind Spot</span>
+              </div>
+              <p>
+                Deploying open-weight models requires fitting weights + KV-cache in VRAM and translating prompt/completion mixes into discrete GPU node counts at realistic utilization.
+              </p>
+              <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Physical Cliff:</strong> 70B INT8 requires <strong>84.00 GB</strong> VRAM—a cheaper 48 GB RTX 4090 offer cannot even load the model.
+                </p>
+              </div>
+            </article>
+
+            <article class="card card--accent">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>ESG &amp; Sustainability Leads</h3>
+                <span class="pill pill--teal">Scope 2 Blind Spot</span>
+              </div>
+              <p>
+                Cloud bills hide electricity draw, datacenter cooling overhead (<span class="mono">PUE = 1.25</span>), and regional grid emissions needed for corporate Scope 2 sustainability reporting.
+              </p>
+              <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
+                <p style="font-size:12.5px; color:var(--ink);">
+                  <strong>Engine Swing:</strong> At 200M tok/day, 2× H100 NVL cuts electricity &amp; Scope 2 CO₂e by <strong>85.4%</strong> (<span class="mono">93.60 → 13.65 kWh/day</span>).
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="card--callout">
+            <h3 style="color:var(--teal-dark); margin-bottom:4px;">The Question TokenWatt Answers</h3>
+            <p style="color:var(--ink); font-size:15px;">
+              For our exact model, precision, prompt/output mix, and live marketplace rates: <strong>at our daily token volume, should we pay per token or rent GPUs — and what is the real VRAM, kWh, and Scope 2 CO₂e footprint?</strong>
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Sources: docs/SPEC.md §1, docs/DATA.md, docs/ideation-v2/round3-agy8132b.md · All numbers computed by the TokenWatt engine</span>
+          <span>Slide 2 / 11</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 3: THE DILEMMA -->
+      <section class="slide" data-slide="3">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">02 · The FinOps &amp; Sustainability Dilemma</div>
             <h2>Why "Back-of-the-Envelope" AI Infrastructure Estimates Fail</h2>
           </div>
-          <div class="header-tag">FinOps + ESG Dilemma</div>
+          <div class="header-tag">Linear API vs. Step-Function GPUs</div>
         </header>
 
         <div class="slide-body" style="gap: 18px;">
           <div class="grid-3">
             <article class="card card--accent">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <h3>1. Step-Function VRAM &amp; Node Cliffs</h3>
-                <span class="pill pill--rose">Hard Ceiling</span>
+                <h3>1. Hard VRAM &amp; Node Cliffs</h3>
+                <span class="pill pill--rose">Rule 1 · Memory</span>
               </div>
               <p style="margin-bottom:10px;">
-                Cloud APIs bill smoothly per 1M tokens. Self-hosted GPUs rent per <strong>whole node</strong> (24h commitment) and fail immediately if weights + KV-cache (<span class="mono">1.20x</span> headroom) exceed node VRAM.
+                Cloud APIs bill smoothly per 1M tokens. Self-hosted GPUs rent per <strong>whole node</strong> (24h commitment) and fail immediately if weights + KV-cache (<span class="mono">1.20×</span> headroom) exceed node VRAM.
               </p>
               <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
                 <p style="font-size:12.5px; color:var(--ink);">
-                  <strong>Example:</strong> Llama 3.1 70B INT8 requires <strong>84.00 GB</strong> VRAM. A 48.00 GB 1x RTX 4090 spot offer is flagged <span class="mono">infeasible (-36.00 GB)</span> instead of misquoting savings.
+                  <strong>Example:</strong> Llama 3.1 70B INT8 needs <strong>84.00 GB</strong>. A 48.00 GB 1× RTX 4090 offer is flagged <span class="mono">infeasible (-36.00 GB)</span>; 4× A100 (160 GB) fits with +76 GB headroom.
                 </p>
               </div>
             </article>
 
             <article class="card card--amber">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <h3>2. Asymmetric Prefill vs. Decode Physics</h3>
-                <span class="pill pill--amber">w_in = 0.10</span>
+                <h3>2. Asymmetric Prefill vs. Decode</h3>
+                <span class="pill pill--amber">Rule 2 · w_in = 0.10</span>
               </div>
               <p style="margin-bottom:10px;">
-                Prompt processing is compute-bound (~10x faster than memory-bandwidth-bound token generation). Treating input and output tokens equally over-provisions GPUs on RAG workloads.
+                Prompt processing is compute-bound (~10× lighter than memory-bandwidth-bound token generation). Treating input and output tokens equally over-provisions GPUs on RAG workloads.
               </p>
               <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
                 <p style="font-size:12.5px; color:var(--ink);">
@@ -679,40 +729,40 @@
 
             <article class="card card--navy">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <h3>3. Unmeasured Scope 2 Energy &amp; Carbon</h3>
-                <span class="pill pill--blue">EPA eGRID2022</span>
+                <h3>3. Scope 2 Energy &amp; Carbon</h3>
+                <span class="pill pill--blue">Rule 3 · EPA eGRID</span>
               </div>
               <p style="margin-bottom:10px;">
                 API bills hide kilowatt-hours and datacenter cooling (<span class="mono">PUE = 1.25</span>). Self-hosted clusters lock in continuous TDP draw and regional carbon intensity even at 50% utilization.
               </p>
               <div class="card card--soft" style="padding:10px 12px; margin-top:auto;">
                 <p style="font-size:12.5px; color:var(--ink);">
-                  <strong>Grid Swing:</strong> TokenWatt links GPU TDP × hours × PUE across <strong>7 EPA eGRID regions</strong> (<span class="mono">US-AVG 0.348 kg CO2e/kWh</span>) to surface carbon trade-offs.
+                  <strong>Grid Swing:</strong> TokenWatt links GPU TDP × load factor × 24h × PUE across <strong>7 EPA eGRID2022 regions</strong> (<span class="mono">US-AVG 0.348 kg CO2e/kWh</span>).
                 </p>
               </div>
             </article>
           </div>
 
           <div class="card--callout">
-            <h3 style="color:var(--teal-dark); margin-bottom:3px;">Core Decision Question for AI Product Teams</h3>
+            <h3 style="color:var(--teal-dark); margin-bottom:3px;">Two Cost Shapes, Three Physical Rules</h3>
             <p style="color:var(--ink); font-size:14.5px;">
-              For a given model, precision, prompt/output ratio, and spot marketplace quote: <strong>at what exact daily token volume does self-hosting cross below API spend — and what is the resulting Scope 2 kWh and CO₂e footprint?</strong>
+              <strong>API cost</strong> grows linearly from $0. <strong>Self-hosting cost</strong> jumps in discrete node steps. Finding the true crossover requires coupling memory feasibility, equivalent GPU load, and energy per watt.
             </p>
           </div>
         </div>
 
         <footer class="slide-footer">
           <span>Sources: MLPerf Inference v4.0, NVIDIA Technical Blog, arXiv:2410.04466, EPA eGRID2022</span>
-          <span>Slide 2 / 7</span>
+          <span>Slide 3 / 11</span>
         </footer>
       </section>
 
-      <!-- SLIDE 3: ARCHITECTURE & DATA PIPELINE -->
-      <section class="slide" data-slide="3">
+      <!-- SLIDE 4: APPROACH & DESIGN -->
+      <section class="slide" data-slide="4">
         <header class="slide-header">
           <div>
-            <div class="kicker">02 · System Architecture</div>
-            <h2>TokenWatt: MVC Architecture Backed by Live &amp; Reproducible Data</h2>
+            <div class="kicker">03 · Approach &amp; Design</div>
+            <h2>MVC Architecture Backed by Live &amp; Reproducible Data</h2>
           </div>
           <div class="header-tag">Zero Unmarked Guessing</div>
         </header>
@@ -734,9 +784,9 @@
               <div class="pipe-num">Stage 2 · Deterministic Math</div>
               <h3>Pure Python FinOps &amp; Physics Engine</h3>
               <ul class="clean">
-                <li><span class="mono">sizing.py</span>: VRAM (<span class="mono">1.2x</span>), eq-tokens, feasible node count</li>
+                <li><span class="mono">sizing.py</span>: VRAM (<span class="mono">1.2×</span>), eq-tokens, feasible node count</li>
                 <li><span class="mono">cost.py</span>: API vs. GPU rental + exact 1-node break-even</li>
-                <li><span class="mono">carbon.py</span>: <span class="mono">TDP × PUE × eGRID</span> Scope 2 CO₂e</li>
+                <li><span class="mono">carbon.py</span>: <span class="mono">TDP × LF × PUE × eGRID</span> Scope 2 CO₂e</li>
               </ul>
               <span class="pill pill--teal" style="align-self:flex-start; margin-top:auto;">engine/ · 100% tested</span>
             </div>
@@ -746,21 +796,21 @@
               <h3>Structured Extraction, Never Math</h3>
               <ul class="clean">
                 <li><strong>Rules</strong> (<span class="mono">0.004s</span>) or <strong>Local Qwen2.5-3B</strong> (<span class="mono">3.2–3.4s</span>)</li>
-                <li>Outputs structured JSON (<span class="mono">ExtractedWorkload</span>) only</li>
+                <li>Outputs typed JSON (<span class="mono">ExtractedWorkload</span>) only</li>
                 <li><span class="mono">normalize.py</span> resolves aliases, defaults &amp; fallback</li>
               </ul>
               <span class="pill pill--blue" style="align-self:flex-start; margin-top:auto;">ai/ + SQLite ai_log</span>
             </div>
 
             <div class="pipe-step pipe-step--dark">
-              <div class="pipe-num">Stage 4 · Presentation</div>
+              <div class="pipe-num">Stage 4 · Dual Views</div>
               <h3>CLI + Interactive Streamlit App</h3>
               <ul class="clean">
                 <li><strong>CLI</strong>: <span class="mono">sync, models, compare, breakeven, assist, eval-ai</span></li>
                 <li><strong>UI</strong>: 2 tabs (<span class="mono">Dashboard</span> &amp; <span class="mono">Sizing assistant (AI)</span>)</li>
-                <li>Transparent <span class="mono">[PROXY]</span> &amp; <span class="mono">verified / proxy / user assumption</span> tags</li>
+                <li>Explicit <span class="mono">verified / proxy / user assumption</span> tags</li>
               </ul>
-              <span class="pill pill--amber" style="align-self:flex-start; margin-top:auto;">cli.py + app/</span>
+              <span class="pill pill--amber" style="align-self:flex-start; margin-top:auto;">cli.py + app/ (MVC)</span>
             </div>
           </div>
 
@@ -768,29 +818,29 @@
             <div class="card card--soft" style="padding:13px 16px;">
               <h3>Why Honest Provenance Matters</h3>
               <p>
-                Real spot instances differ in driver stacks and batch sizes. When a specific <span class="mono">(model, GPU, precision)</span> pair lacks an exact benchmark row, TokenWatt scales across GPU counts or substitutes a documented proxy and flags <span class="mono">[PROXY]</span> / <span class="mono">🟡 proxy</span> rather than fabricating throughput.
+                Real spot instances differ in driver stacks and batch sizes. Whenever a <span class="mono">(model, GPU, precision)</span> pair lacks an exact benchmark row, TokenWatt flags <span class="mono">[PROXY]</span> or requires an explicit user assumption rather than fabricating throughput.
               </p>
             </div>
             <div class="code-strip">
               <div><span class="prompt">$</span> tokenwatt sync --offline</div>
               <div>Synced offline data into tokenwatt.db:</div>
               <div>&nbsp;&nbsp;gpu_specs: 21 | benchmarks: 12 | grids: 7 | models: 118 | offers: 124</div>
-              <div style="color:#94a3b8; margin-top:2px;"># Verified offline reproducibility · Dockerfile &amp; Makefile ready</div>
+              <div style="color:#94a3b8; margin-top:2px;"># Verified offline reproducibility · requirements.txt &amp; Dockerfile ready</div>
             </div>
           </div>
         </div>
 
         <footer class="slide-footer">
           <span>Offline snapshot: 2026-11-10 OpenRouter &amp; Vast.ai catalogs · Live refresh via tokenwatt sync</span>
-          <span>Slide 3 / 7</span>
+          <span>Slide 4 / 11</span>
         </footer>
       </section>
 
-      <!-- SLIDE 4: LIVE FINANCIAL, SIZING & CARBON ECONOMICS -->
-      <section class="slide" data-slide="4">
+      <!-- SLIDE 5: RULES 1-3 ECONOMICS (VRAM, BREAK-EVEN, ENERGY) -->
+      <section class="slide" data-slide="5">
         <header class="slide-header">
           <div>
-            <div class="kicker">03 · Quantitative FinOps Walkthrough</div>
+            <div class="kicker">04 · Rules 1–3 · Memory, Break-Even &amp; Energy</div>
             <h2>Llama 3.1 70B Economics: API vs. Spot A100 SXM4 &amp; H100 NVL</h2>
           </div>
           <div class="header-tag">Real Offline CLI + UI</div>
@@ -801,14 +851,14 @@
             <div style="display:flex; flex-direction:column; gap:12px;">
               <div class="grid-2" style="gap:10px;">
                 <div class="card card--accent" style="padding:11px 14px;">
-                  <div style="font-size:11px; font-weight:700; color:var(--subtle); text-transform:uppercase;">1-Node Break-Even (4x A100)</div>
+                  <div style="font-size:11px; font-weight:700; color:var(--subtle); text-transform:uppercase;">1-Node Break-Even (4× A100)</div>
                   <div class="metric-big" style="font-size:24px;">53,432,099</div>
                   <p style="font-size:12px;">tokens/day at 80% prompt ratio (<span class="mono">14.96M ≤ 25.06M</span> eq-tok cap)</p>
                 </div>
                 <div class="card card--navy" style="padding:11px 14px;">
                   <div style="font-size:11px; font-weight:700; color:var(--subtle); text-transform:uppercase;">High-Vol Crossover (200M/day)</div>
                   <div class="metric-big" style="font-size:24px; color:var(--blue);">$857.60/mo</div>
-                  <p style="font-size:12px;">saved on 3× 4x A100 nodes vs. $4,320/mo API spend</p>
+                  <p style="font-size:12px;">saved on 3× (4× A100) nodes vs. $4,320/mo API spend</p>
                 </div>
               </div>
 
@@ -824,28 +874,28 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>25M/day</strong> · 4x A100 SXM4 <span class="pill pill--amber">API Wins</span></td>
+                    <td><strong>25M/day</strong> · 4× A100 SXM4 <span class="pill pill--amber">API Wins</span></td>
                     <td class="num-col">1 (4)</td>
                     <td class="num-col">$18.00</td>
                     <td class="num-col">$38.47</td>
                     <td class="num-col">31.20 kWh · 10.86 kg</td>
                   </tr>
                   <tr class="row-highlight">
-                    <td><strong>200M/day</strong> · 4x A100 SXM4 <span class="pill pill--teal">Self Wins</span></td>
+                    <td><strong>200M/day</strong> · 4× A100 SXM4 <span class="pill pill--teal">Self Wins</span></td>
                     <td class="num-col">3 (12)</td>
                     <td class="num-col">$144.00</td>
                     <td class="num-col">$115.41</td>
                     <td class="num-col">93.60 kWh · 32.57 kg</td>
                   </tr>
                   <tr class="row-highlight">
-                    <td><strong>200M/day</strong> · 2x H100 NVL FP16 <span class="pill pill--teal">ESG Best</span></td>
+                    <td><strong>200M/day</strong> · 2× H100 NVL FP16 <span class="pill pill--teal">ESG Best</span></td>
                     <td class="num-col">1 (2)</td>
                     <td class="num-col">$144.00</td>
                     <td class="num-col">$121.65</td>
                     <td class="num-col">13.65 kWh · 4.75 kg</td>
                   </tr>
                   <tr>
-                    <td><strong>25M/day</strong> · 1x RTX 4090 (48 GB)</td>
+                    <td><strong>25M/day</strong> · 1× RTX 4090 (48 GB)</td>
                     <td class="num-col">0</td>
                     <td class="num-col">$18.00</td>
                     <td class="num-col">Infeasible</td>
@@ -873,15 +923,15 @@
 
         <footer class="slide-footer">
           <span>Model: meta-llama/llama-3.1-70b-instruct ($0.72/1M in/out) · INT8 req VRAM: 84.00 GB · PUE: 1.25 · US-AVG: 0.348 kg CO2e/kWh</span>
-          <span>Slide 4 / 7</span>
+          <span>Slide 5 / 11</span>
         </footer>
       </section>
 
-      <!-- SLIDE 5: ANTI-HALLUCINATION GENAI & 79-CASE BENCHMARK -->
-      <section class="slide" data-slide="5">
+      <!-- SLIDE 6: AI ASSISTANT -->
+      <section class="slide" data-slide="6">
         <header class="slide-header">
           <div>
-            <div class="kicker">04 · Anti-Hallucination GenAI Design</div>
+            <div class="kicker">05 · Anti-Hallucination GenAI Design</div>
             <h2>"LLM Extracts Structured Quantities; Python Computes All Math"</h2>
           </div>
           <div class="header-tag">79-Case Benchmark Suite</div>
@@ -985,29 +1035,29 @@
 
         <footer class="slide-footer">
           <span>Honest tuning disclosure: only workloads.json (20 cases) was used for prompt/rule iteration; 59 cases stayed held out/blind</span>
-          <span>Slide 5 / 7</span>
+          <span>Slide 6 / 11</span>
         </footer>
       </section>
 
-      <!-- SLIDE 6: ENGINEERING QUALITY, VERIFICATION & MILESTONE 1 -->
-      <section class="slide" data-slide="6">
+      <!-- SLIDE 7: ENGINEERING QUALITY -->
+      <section class="slide" data-slide="7">
         <header class="slide-header">
           <div>
-            <div class="kicker">05 · Engineering Rigor &amp; Course Compliance</div>
-            <h2>226 Passing Tests, 3 Independent Code Reviews &amp; Milestone 1 Follow-Up</h2>
+            <div class="kicker">06 · Engineering Quality &amp; Verification</div>
+            <h2>226 Passing Tests, 3 Independent Code Reviews &amp; Full AI Attribution</h2>
           </div>
           <div class="header-tag">Audit-Ready Delivery</div>
         </header>
 
-        <div class="slide-body" style="gap: 16px;">
+        <div class="slide-body" style="gap: 18px;">
           <div class="grid-3">
             <article class="card card--accent">
               <h3>226 Automated Pytest Tests</h3>
               <div class="metric-big">226 / 226</div>
-              <p style="margin-bottom:8px;">Verified passing in <span class="mono">6.14s</span> (<span class="mono">pytest 9.2.0</span>, 0 failures, 0 xfails) across 16 test files:</p>
+              <p style="margin-bottom:10px;">Verified passing with 0 failures and 0 xfails across <strong>16 test files</strong>:</p>
               <ul class="clean">
                 <li><strong>76</strong> core math tests (49 sizing, 14 carbon, 13 cost)</li>
-                <li><strong>55</strong> AI parser/normalizer/local-LLM contract tests</li>
+                <li><strong>55</strong> AI parser, normalizer &amp; local-LLM contract tests</li>
                 <li><strong>46</strong> review regression guards + <strong>10</strong> Streamlit <span class="mono">AppTest</span></li>
                 <li><strong>39</strong> CLI, fetcher, benchmark, and offer tests</li>
               </ul>
@@ -1016,9 +1066,9 @@
             <article class="card card--navy">
               <h3>3 Independent Code Reviews</h3>
               <div class="metric-big" style="color:var(--navy);">REVIEW 1–3</div>
-              <p style="margin-bottom:8px;">External adversarial reviews (<span class="mono">codex123</span>) audited every module &amp; fixed critical edge cases:</p>
+              <p style="margin-bottom:10px;">Adversarial reviews audited every module and hardened real edge cases:</p>
               <ul class="clean">
-                <li>Hard VRAM feasibility guard (<span class="mono">0</span> division-by-zero risks)</li>
+                <li>Hard VRAM feasibility guard before pricing any node</li>
                 <li>Unified CLI/UI <span class="mono">pick_offer</span> via <span class="mono">find_feasible_offers</span></li>
                 <li><span class="mono">utilization_assumed</span> &amp; partial-extraction warnings</li>
                 <li>Strict SQLite <span class="mono">ai_log</span> fallback &amp; latency telemetry</li>
@@ -1028,90 +1078,251 @@
             <article class="card card--amber">
               <h3>BUS216F AI Transparency</h3>
               <div class="metric-big" style="color:var(--amber);">100% Logged</div>
-              <p style="margin-bottom:8px;">Full academic integrity compliance per <span class="mono">Lec01</span> policy:</p>
+              <p style="margin-bottom:10px;">Complete academic integrity compliance per <span class="mono">Lec01</span> policy:</p>
               <ul class="clean">
-                <li><strong>17</strong> structured task briefs (<span class="mono">docs/briefs/*.md</span>)</li>
-                <li><strong>6</strong> agent attribution logs + Build 10 Wave 1–2 ledger</li>
-                <li>Automated <span class="mono">export_ai_transcript.py</span> compiler</li>
-                <li>Student-explainable <span class="mono">docs/WALKTHROUGH.md</span></li>
+                <li>Every task brief archived verbatim (<span class="mono">docs/briefs/*.md</span>)</li>
+                <li>Per-agent attribution logs + final submission ledger</li>
+                <li>Automated <span class="mono">scripts/export_ai_transcript.py</span> compiler</li>
+                <li>Student-explainable walkthrough (<span class="mono">docs/WALKTHROUGH.md</span>)</li>
               </ul>
             </article>
           </div>
 
-          <div class="card--placeholder">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3 style="color:#92400e; margin-bottom:0;">Milestone 1 Feedback Addressed (Update from Professor/TA Notes)</h3>
-              <span class="pill pill--amber">Action Required Before Submission</span>
-            </div>
-            <p style="color:#78350f; font-size:13.5px; margin-bottom:6px;">
-              <span class="mono">[Milestone 1 Feedback Addressed: Replace these bullets with your Milestone 1 feedback items from Canvas/Moodle — see inputs/README-NEEDED.md]</span>
+          <div class="card--callout">
+            <h3 style="color:var(--teal-dark); margin-bottom:4px;">Reproducible Packaging &amp; Verification</h3>
+            <p style="color:var(--ink); font-size:14px;">
+              One-command offline verification via <span class="mono">make verify</span> and <span class="mono">make demo-offline</span>, pinned <span class="mono">requirements.txt</span> + <span class="mono">pyproject.toml</span>, and a pre-seeded <span class="mono">Dockerfile</span> — fully tested from a clean unzipped submission bundle.
             </p>
-            <ul class="clean">
-              <li style="color:#78350f;"><strong>[Feedback Point 1]:</strong> &lt;e.g., Added held-out + blind evaluation suites (59 unseen cases) &amp; explicit utilization warning&gt;</li>
-              <li style="color:#78350f;"><strong>[Feedback Point 2]:</strong> &lt;e.g., Added multi-node Fleet Sizing comparison, eGRID carbon breakdown &amp; offline Docker packaging&gt;</li>
-            </ul>
           </div>
         </div>
 
         <footer class="slide-footer">
-          <span>Deliverables verified in /home/cristhian/Documents/bus216f-team-project · docs/TEST-REPORT.md &amp; docs/AI-ATTRIBUTION.md</span>
-          <span>Slide 6 / 7</span>
+          <span>Full evidence in docs/TEST-REPORT.md, docs/REVIEW-1..3.md, docs/AI-ATTRIBUTION.md &amp; docs/AI-TRANSCRIPT-APPENDIX.md</span>
+          <span>Slide 7 / 11</span>
         </footer>
       </section>
 
-      <!-- SLIDE 7: LIVE DEMO WALKTHROUGH & TAKEAWAYS -->
-      <section class="slide" data-slide="7">
+      <!-- SLIDE 8: LIVE DEMO CUE SHEET -->
+      <section class="slide" data-slide="8">
         <header class="slide-header">
           <div>
-            <div class="kicker">06 · Live Demo &amp; Strategic Takeaways</div>
-            <h2>5-Minute Live App Demo Sequence &amp; Executive Conclusions</h2>
+            <div class="kicker">07 · Live Demo (6:00–8:30)</div>
+            <h2>2:30 Live CLI, Streamlit Dashboard &amp; AI Assistant Walkthrough</h2>
           </div>
-          <div class="header-tag">90-Second Demo Cue</div>
+          <div class="header-tag">100% Offline-Safe</div>
         </header>
 
-        <div class="slide-body">
-          <div class="grid-2">
-            <article class="card card--navy" style="gap:10px;">
-              <h3>Live Demo Cue Sheet (3:00–4:30 in Presentation)</h3>
-              <p style="font-size:13px;">Zero external API keys needed — runs 100% locally offline (or with <span class="mono">scripts/run_local_llm.sh</span>):</p>
-              <div class="code-strip" style="font-size:11.8px; line-height:1.58;">
+        <div class="slide-body" style="gap: 16px;">
+          <div class="grid-2-wide-left">
+            <article class="card card--navy" style="gap: 10px;">
+              <h3>Live Terminal &amp; App Run Sheet (Juliana Salcedo)</h3>
+              <div class="code-strip" style="font-size:11.6px; line-height:1.58;">
                 <div><span class="prompt">1.</span> .venv/bin/tokenwatt sync --offline</div>
+                <div style="color:#94a3b8;">&nbsp;&nbsp;&nbsp;# → 21 GPUs, 12 benchmarks, 7 grids, 118 models, 124 offers</div>
                 <div><span class="prompt">2.</span> .venv/bin/tokenwatt compare --model meta-llama/llama-3.1-70b-instruct \</div>
                 <div>&nbsp;&nbsp;&nbsp;--tokens-in 20M --tokens-out 5M --gpu "A100 SXM4" --tps 580</div>
-                <div style="color:#fda4af;">&nbsp;&nbsp;&nbsp;# → API $18.00/day beats Self-Host $38.47/day</div>
+                <div style="color:#fda4af;">&nbsp;&nbsp;&nbsp;# → API $18.00/day vs Self-Host $38.47/day · 84 GB · 31.20 kWh</div>
                 <div><span class="prompt">3.</span> .venv/bin/tokenwatt breakeven --model meta-llama/llama-3.1-70b-instruct \</div>
                 <div>&nbsp;&nbsp;&nbsp;--gpu "A100 SXM4" --gpus 4 --prompt-ratio 0.80 --tps 580</div>
-                <div style="color:#5eead4;">&nbsp;&nbsp;&nbsp;# → Break-even = 53,432,099 tokens/day (Save $857.60/mo @ 200M)</div>
-                <div><span class="prompt">4.</span> .venv/bin/tokenwatt assist "We process 20M prompt tokens and 5M completion tokens daily on Llama 3.1 70B at 50% utilization." --provider rules</div>
-                <div><span class="prompt">5.</span> Switch to live Streamlit UI (Dashboard + Sizing assistant (AI))</div>
+                <div style="color:#5eead4;">&nbsp;&nbsp;&nbsp;# → Break-even = 53,432,099 tok/day (saves $857.60/mo @ 200M)</div>
+                <div><span class="prompt">4.</span> .venv/bin/tokenwatt assist "20M prompt and 5M completion tokens daily \</div>
+                <div>&nbsp;&nbsp;&nbsp;on Llama 3.1 70B at 50% utilization" --provider rules</div>
+                <div><span class="prompt">5.</span> Switch to Streamlit (localhost:8501): Dashboard + AI Assistant tab</div>
               </div>
-              <p style="font-size:12px; color:var(--subtle); margin-top:auto;">
-                Backup safety: pre-verified outputs &amp; Playwright screenshots ready in <span class="mono">docs/DEMO.md</span> &amp; <span class="mono">docs/ui/</span>.
-              </p>
             </article>
 
-            <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-direction:column; gap:14px;">
               <article class="card card--accent">
-                <h3>Takeaway 1 · Know Your Crossover Before Buying GPUs</h3>
-                <p>Below <strong>53.4M tokens/day</strong> (Llama 3.1 70B @ 80% prompt), metered APIs beat dedicated 4x A100 rentals by <strong>&gt;2×</strong>. Above that cliff, self-hosting turns unit economics positive (<strong>$857.60/mo</strong> saved at 200M/day).</p>
+                <h3>What to Point At Live</h3>
+                <ul class="clean">
+                  <li><strong>Step-function crossover chart:</strong> red rental step line crossing the blue linear API line at <span class="mono">53.43M tok/day</span> (green diamond).</li>
+                  <li><strong>"Show the math" expander:</strong> every formula traced directly to <span class="mono">docs/SPEC.md</span> with explicit provenance badges.</li>
+                  <li><strong>Sizing assistant (AI) tab:</strong> natural-language shift prompt → typed JSON extraction → one-click sync to sidebar.</li>
+                </ul>
               </article>
 
-              <article class="card card--accent">
-                <h3>Takeaway 2 · Hardware Choice Drives Decarbonization</h3>
-                <p>Moving 200M tokens/day from 12× A100 SXM4 to 2× H100 NVL FP16 preserves savings vs. API while cutting energy &amp; Scope 2 carbon by <strong>85.4%</strong> (<strong>93.60 → 13.65 kWh/day</strong>).</p>
-              </article>
-
-              <article class="card card--accent">
-                <h3>Takeaway 3 · Constrained GenAI + Deterministic Python Wins</h3>
-                <p>Separating <strong>NLP extraction</strong> (86.1% rules / 83.5% Qwen2.5-3B, 2.5% fallback) from <strong>deterministic pricing &amp; physics</strong> eliminates arithmetic hallucination while handling messy business prompts.</p>
+              <article class="card card--amber">
+                <h3>Zero-Risk Fallback Plan</h3>
+                <ul class="clean">
+                  <li><strong>No Wi-Fi:</strong> <span class="mono">tokenwatt sync --offline</span> seeds SQLite from cached Nov 10 snapshots in &lt;0.2s.</li>
+                  <li><strong>No LLM server:</strong> <span class="mono">--provider rules</span> runs deterministically on CPU in 4 ms.</li>
+                  <li><strong>Visual backup:</strong> <span class="mono">docs/DEMO.md</span> + <span class="mono">docs/ui/*.png</span>.</li>
+                </ul>
               </article>
             </div>
           </div>
         </div>
 
         <footer class="slide-footer">
-          <span>Thank you · Full code, tests, eval benchmarks &amp; AI transcripts ready for Q&amp;A</span>
-          <span>Slide 7 / 7</span>
+          <span>Full 2:30 step-by-step commands and verified outputs in docs/DEMO.md</span>
+          <span>Slide 8 / 11</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 9: CHALLENGES & WHAT WE LEARNED -->
+      <section class="slide" data-slide="9">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">08 · Challenges &amp; Learnings (8:30–9:15)</div>
+            <h2>What Broke — and Four Real Engineering Lessons We Learned</h2>
+          </div>
+          <div class="header-tag">Traceable to Reviews 1–3</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2" style="gap: 18px;">
+            <article class="card card--rose">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>1. Infeasible GPUs Looked Like Savings</h3>
+                <span class="pill pill--rose">REVIEW-1 #3</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                Early break-even code silently dropped GPU count and VRAM filters, quoting self-hosting savings on a 48 GB RTX 4090 for an 84 GB Llama 70B model.
+              </p>
+              <div class="learn-line">
+                <strong>Learned:</strong> Enforce hard physical VRAM feasibility before computing costs — reject impossible hardware upfront.
+              </div>
+            </article>
+
+            <article class="card card--amber">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>2. Load Weighting &amp; Messy Marketplace APIs</h3>
+                <span class="pill pill--amber">SPEC · REVIEW-1 #1/#4/#5</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                Treating prompt tokens like completion tokens over-sized clusters; malformed API rows turned into $0 prices and expired offers stayed active across syncs.
+              </p>
+              <div class="learn-line">
+                <strong>Learned:</strong> Model <span class="mono">w_in = 0.10</span>, isolate bad rows, scope queries to the latest snapshot, and tag every benchmark's provenance.
+              </div>
+            </article>
+
+            <article class="card card--violet">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>3. LLMs Hallucinate Math &amp; Unseen Prose Breaks Rules</h3>
+                <span class="pill pill--violet">REVIEW-2/3 · SUMMARY.md</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                Small LLMs invented dollar figures or mis-scaled shift rates, and initial regex rules scored <strong>0/10</strong> on fresh <span class="mono">review3</span> phrasings.
+              </p>
+              <div class="learn-line">
+                <strong>Learned:</strong> Lock LLMs to typed JSON, keep 100% of math in Python, validate memo numbers/verdicts, and evaluate on untuned blind suites.
+              </div>
+            </article>
+
+            <article class="card card--blue">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3>4. Keeping CLI &amp; Dashboard Consistent</h3>
+                <span class="pill pill--blue">REVIEW-1 #9 · REVIEW-2 #8</span>
+              </div>
+              <p style="margin-bottom:10px;">
+                Parallel offer and benchmark helpers in <span class="mono">cli.py</span> and <span class="mono">app/data.py</span> drifted and returned different GPUs or provenance labels for the same inputs.
+              </p>
+              <div class="learn-line">
+                <strong>Learned:</strong> Share one pure-Python engine and one <span class="mono">find_feasible_offers()</span> contract across every view, guarded by 226 regression tests.
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Evidence: docs/REVIEW-1.md, docs/REVIEW-2.md, docs/REVIEW-3.md, docs/BUILD-NOTES.md, docs/eval/SUMMARY.md, docs/TEST-REPORT.md</span>
+          <span>Slide 9 / 11</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10: LIMITS & FUTURE IMPROVEMENTS -->
+      <section class="slide" data-slide="10">
+        <header class="slide-header">
+          <div>
+            <div class="kicker">09 · Limits &amp; Future Improvements (9:15–9:40)</div>
+            <h2>What TokenWatt Does Not Yet Do — and Where We Take It Next</h2>
+          </div>
+          <div class="header-tag">Honest Scope &amp; Roadmap</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2" style="gap: 22px;">
+            <article class="card card--amber" style="padding: 22px 24px;">
+              <h3 style="color: var(--amber); font-size: 18px; margin-bottom: 12px;">Known Limits</h3>
+              <ul class="clean" style="gap: 14px;">
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Point-in-time default snapshot:</strong> Offline prices default to our Nov 10, 2026 catalog snapshot; live <span class="mono">tokenwatt sync</span> refreshes both APIs.
+                </li>
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Proxy throughput rows:</strong> Several <span class="mono">(model, GPU, precision)</span> combinations rely on published MLPerf/arXiv benchmark proxies, explicitly labelled as proxies.
+                </li>
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Steady-state energy model:</strong> Electricity assumes target utilization and EPA regional grid averages (Scope 2) rather than metered telemetry or marginal hourly grids.
+                </li>
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Hand-written AI test sets:</strong> The 79 evaluation cases are author/reviewer-written (20 tuned dev + 59 held-out/blind) rather than production enterprise tickets.
+                </li>
+              </ul>
+            </article>
+
+            <article class="card card--accent" style="padding: 22px 24px;">
+              <h3 style="color: var(--teal-dark); font-size: 18px; margin-bottom: 12px;">Future Improvements</h3>
+              <ul class="clean" style="gap: 14px;">
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Rank by total daily cost:</strong> Sort candidate GPU offers by total multi-node daily spend rather than single-node hourly price alone.
+                </li>
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Live availability &amp; bandwidth filters:</strong> Restrict offers to currently rentable, verified hosts meeting minimum network bandwidth thresholds.
+                </li>
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Empirical GPU benchmarking:</strong> Run reproducible vLLM/TensorRT-LLM throughput measurements on rented GPUs to replace proxy rows.
+                </li>
+                <li style="font-size: 14.5px; color: var(--ink);">
+                  <strong>Expanded untouched AI benchmark:</strong> Build a larger, untouched corpus of real FinOps briefs and integrate hourly marginal grid carbon APIs.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Matches 3D deck Slide 12 (Limits &amp; future improvements)</span>
+          <span>Slide 10 / 11</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 11: TAKEAWAYS & THANK YOU -->
+      <section class="slide slide--hero" data-slide="11">
+        <div>
+          <div class="kicker">10 · Takeaways &amp; Questions (9:40–10:00)</div>
+          <h1 style="font-size: 50px;">Three Takeaways from TokenWatt</h1>
+          <p class="lead" style="margin-top: 10px; font-size: 18px;">
+            Cristhian Paredes · Juliana Salcedo — Thank you! We welcome your questions.
+          </p>
+
+          <div class="grid-3" style="margin-top: 32px;">
+            <article class="hero-stat" style="padding: 22px;">
+              <div class="num" style="font-size: 22px; margin-bottom: 8px;">01 · Measure the Break-Even</div>
+              <div class="lbl" style="font-size: 14.5px; color: #e2e8f0; line-height: 1.48;">
+                Don't guess self-hosting ROI. For Llama 3.1 70B (80% prompt), metered APIs beat 4× A100 rentals below <strong>53.4M tokens/day</strong>; above it, self-hosting saves <strong>$857.60/mo</strong> at 200M/day.
+              </div>
+            </article>
+
+            <article class="hero-stat" style="padding: 22px;">
+              <div class="num" style="font-size: 22px; margin-bottom: 8px;">02 · Optimize Per Watt</div>
+              <div class="lbl" style="font-size: 14.5px; color: #e2e8f0; line-height: 1.48;">
+                Both the CFO and ESG team win together. Moving 200M tokens/day from 12× A100 to 2× H100 NVL stays cheaper than API (<strong>$121.65 vs. $144/day</strong>) while cutting energy &amp; Scope 2 CO₂e by <strong>85.4%</strong>.
+              </div>
+            </article>
+
+            <article class="hero-stat" style="padding: 22px;">
+              <div class="num" style="font-size: 22px; margin-bottom: 8px;">03 · LLM Reads, Python Computes</div>
+              <div class="lbl" style="font-size: 14.5px; color: #e2e8f0; line-height: 1.48;">
+                Locking GenAI to typed JSON extraction (<strong>86.1%</strong> rules / <strong>83.5%</strong> local Qwen 2.5 3B, <strong>2.5%</strong> fallback) and keeping all math in <strong>226-test</strong> Python eliminates hallucinated numbers.
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>TokenWatt · BUS216F Final Presentation · Full code, tests, benchmarks &amp; AI transcript ready for Q&amp;A</span>
+          <span>Slide 11 / 11</span>
         </footer>
       </section>
 
@@ -1120,7 +1331,7 @@
 
   <nav class="hud" aria-label="Slide controls">
     <button type="button" id="prevBtn" title="Previous slide (ArrowLeft)">← Prev</button>
-    <span id="counter">1 / 7</span>
+    <span id="counter">1 / 11</span>
     <button type="button" id="nextBtn" title="Next slide (ArrowRight)">Next →</button>
   </nav>
 
@@ -1183,6 +1394,7 @@
         }
       });
 
+      window.addEventListener("hashchange", fromHash);
       window.addEventListener("resize", fitDeck);
       window.addEventListener("beforeprint", () => {
         deck.style.transform = "none";

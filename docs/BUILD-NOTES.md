@@ -83,7 +83,7 @@ Built with standard library `argparse` and styled with `rich`:
 
 ### Installation & Virtual Environment Setup
 ```bash
-cd /home/cristhian/Documents/bus216f-team-project
+cd TokenWatt
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -372,7 +372,7 @@ We resolved all builder-owned review findings (1, 2, 3 [CLI], 4, 5, 7, 8, 9, 10,
 - **Zero-Load & Free API Handling (`cost.py`)**: In `volume_table()`, handled free models ($P_{\text{eff}} = 0$) gracefully with `"API (free)"` and skipped non-finite volume inputs.
 
 ### 8.7 Suite Verification
-- Ran `.venv/bin/pytest -q` inside `/home/cristhian/Documents/bus216f-team-project`:
+- Ran `.venv/bin/pytest -q` inside the repository root:
   - **150 collected**: **137 passed, 13 xpassed in 3.50s**.
   - All 15 regression tests in `tests/test_review1_regressions.py` passed.
 
@@ -424,7 +424,7 @@ We resolved all builder-owned REVIEW-2 findings (1 and 8) and all "Not fixed / P
 - If no benchmark exists, exits cleanly with code 1 and requests `--tps <tokens/s>`.
 
 ### 9.7 Suite Verification
-- Ran `.venv/bin/pytest -q` inside `/home/cristhian/Documents/bus216f-team-project`:
+- Ran `.venv/bin/pytest -q` inside the repository root:
   - **157 collected**: **154 passed, 3 xpassed in 4.89s**.
   - All three review regression tests (`test_review2_finding_01`, `test_review2_finding_06`, `test_review2_finding_08`) in `tests/test_review2_regressions.py` passed / xpassed.
 
