@@ -57,6 +57,20 @@ export function Mark({ size = 22 }: { size?: number }) {
   );
 }
 
+function useFullscreen() {
+  const [on, setOn] = useState(() => !!document.fullscreenElement);
+  useEffect(() => {
+    const f = () => setOn(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", f);
+    return () => document.removeEventListener("fullscreenchange", f);
+  }, []);
+  const toggle = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen().catch(() => {});
+  }, []);
+  return { on, toggle };
+}
+
 export function Deck() {
   const openPresenter = useCallback(() => {
     const base = window.location.href.split("#")[0].split("?")[0];
@@ -85,6 +99,7 @@ export function Deck() {
 
   const idle = useIdleCursor();
   const size = useStageSize();
+  const fs = useFullscreen();
 
   const onClick = (e: MouseEvent) => {
     const el = e.target as HTMLElement;
@@ -123,6 +138,25 @@ export function Deck() {
         </div>
         {blank && <div className="blank" />}
       </div>
+      <button
+        type="button"
+        className="fs-btn"
+        title={fs.on ? "Exit full screen (F)" : "Full screen (F)"}
+        aria-label={fs.on ? "Exit full screen" : "Full screen"}
+        onClick={(e) => {
+          e.stopPropagation();
+          fs.toggle();
+          (e.currentTarget as HTMLButtonElement).blur();
+        }}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          {fs.on ? (
+            <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
+          ) : (
+            <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />
+          )}
+        </svg>
+      </button>
     </div>
   );
 }

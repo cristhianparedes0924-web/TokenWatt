@@ -770,3 +770,31 @@ input[type="range"].vol-slider::-moz-range-thumb {
   object-fit: cover;
   object-position: top center;
 }
+
+/* ---------- full-screen button (bottom-right; fades out with the idle cursor) ---------- */
+.fs-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: opacity 0.4s ease, background 0.2s ease, color 0.2s ease;
+}
+.fs-btn:hover {
+  background: #fff;
+  color: #4f46e5;
+}
+.viewport.idle .fs-btn {
+  opacity: 0;
+  pointer-events: none;
+}
